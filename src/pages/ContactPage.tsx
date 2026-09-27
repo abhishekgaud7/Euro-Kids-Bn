@@ -56,7 +56,7 @@ export const ContactPage: React.FC = () => {
             We'd Love to Welcome You to Campus
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
-            Located in Thatipur, Gwalior. Have questions about admissions, fees, or bus routes? Visit us or drop a message below.
+            Located in Thatipur, Gwalior. Have questions about admissions, programs, or fees? Visit us or drop a message below.
           </p>
         </div>
       </section>
@@ -133,7 +133,7 @@ export const ContactPage: React.FC = () => {
                 className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs"
               >
                 <ExternalLink className="w-4 h-4 text-amber-400" />
-                <span>Google Maps Route</span>
+                <span>Get Campus Directions</span>
               </a>
             </div>
           </div>
@@ -226,7 +226,7 @@ export const ContactPage: React.FC = () => {
               <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Message / Question</label>
               <textarea
                 rows={5}
-                placeholder="Ask us anything about campus timings, fee structures, bus routes, or classroom walkthroughs..."
+                placeholder="Ask us anything about campus timings, fee structures, curriculum, or classroom walkthroughs..."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-xs text-slate-800 resize-none"

@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Bus, CheckCircle2, Sparkles, MapPin, Eye, Camera, HeartPulse } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, Sparkles, MapPin, Eye, Camera, HeartPulse } from 'lucide-react';
 import { FACILITIES } from '../data/schoolData';
-import { BusRouteChecker } from '../components/BusRouteChecker';
 
 export const CampusPage: React.FC = () => {
   return (
@@ -82,7 +81,7 @@ export const CampusPage: React.FC = () => {
           <div className="p-5 bg-slate-800/80 rounded-2xl border border-slate-700 space-y-2">
             <ShieldCheck className="w-8 h-8 text-emerald-400" />
             <h4 className="text-base font-bold">Verified Educators & Staff</h4>
-            <p className="text-xs text-slate-400">Police background checks for all teachers, maid staff, and bus drivers.</p>
+            <p className="text-xs text-slate-400">Police background checks for all teachers, maid staff, and caregivers.</p>
           </div>
 
           <div className="p-5 bg-slate-800/80 rounded-2xl border border-slate-700 space-y-2">
@@ -91,11 +90,6 @@ export const CampusPage: React.FC = () => {
             <p className="text-xs text-slate-400">Emergency medical kits and trained first-aid personnel on campus at all times.</p>
           </div>
         </div>
-      </section>
-
-      {/* BUS ROUTE CHECKER TOOL */}
-      <section>
-        <BusRouteChecker />
       </section>
     </div>
   );

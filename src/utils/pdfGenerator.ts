@@ -75,7 +75,7 @@ export const downloadProspectusPDF = () => {
       '• 100% CCTV Monitored Classrooms & Entry Gates',
       '• Police Verified Educators & Maid Support Staff',
       '• Soft Safety Padded Outdoor Play Flooring & Tricycle Track',
-      '• Supervised Transport Buses Covering Major Gwalior Localities',
+      '• 24x7 Power Backup, Inverter & Air Conditioned Environment',
       '• Hygienic Mid-Morning Snack Preparation Kitchen & RO Water'
     ];
 
@@ -163,11 +163,11 @@ export const downloadAdmissionFormPDF = () => {
     const y2 = (doc as any).lastAutoTable.finalY + 6;
     doc.setFontSize(12);
     doc.setFont('helvetica', 'bold');
-    doc.text('3. TRANSPORT & MEDICAL OPTIONS', 14, y2);
+    doc.text('3. MEDICAL & SPECIAL INSTRUCTIONS', 14, y2);
 
     const optionFields = [
-      ['Require School Bus Transport?:', '[ ] Yes  [ ] No', 'Stop Location:', '____________________'],
-      ['Known Allergies / Food Sensitivity:', '________________________________________________']
+      ['Known Allergies / Food Sensitivity:', '________________________________________________'],
+      ['Emergency Medical Contact / Remarks:', '________________________________________________']
     ];
 
     autoTable(doc, {

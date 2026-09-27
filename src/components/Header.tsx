@@ -20,7 +20,6 @@ import {
   Award,
   BookOpen,
   FileText,
-  Bus,
   Users,
   Sun,
   CheckCircle2,
@@ -119,9 +118,9 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
       color: 'bg-emerald-100 text-emerald-700'
     },
     {
-      title: 'Gwalior Bus Route Checker',
-      desc: 'Live routes across Thatipur, Morar, Pinto Park & DD Nagar.',
-      icon: Bus,
+      title: 'Child-Safe Campus Infrastructure',
+      desc: 'Child-friendly rounded furniture, clean kitchen & soft turf.',
+      icon: Compass,
       color: 'bg-sky-100 text-sky-700'
     },
     {
@@ -379,7 +378,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                   >
                     <div className="px-3 py-1.5 mb-1.5 border-b border-slate-100 flex items-center justify-between">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        Campus & Transport
+                        Campus & Infrastructure
                       </span>
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                     </div>

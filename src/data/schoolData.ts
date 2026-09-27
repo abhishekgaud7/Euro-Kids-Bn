@@ -5,7 +5,6 @@ import {
   FacultyMember,
   Testimonial,
   NewsEvent,
-  BusRoute,
   DownloadItem,
   GalleryImage,
   SchoolInfo
@@ -325,33 +324,6 @@ export const LATEST_NEWS: NewsEvent[] = [
   }
 ];
 
-export const BUS_ROUTES_GWALIOR: BusRoute[] = [
-  {
-    routeNumber: "Route A",
-    areaName: "Thatipur, Gandhi Road, Patel Nagar",
-    stops: ["Thatipur Square", "Gandhi Road Crossing", "Patel Nagar Gate", "Balwant Nagar School Gate"],
-    pickupTime: "8:15 AM",
-    dropTime: "1:45 PM",
-    supervisorPhone: "+91-9183686765"
-  },
-  {
-    routeNumber: "Route B",
-    areaName: "DD Nagar, Pinto Park, Morar",
-    stops: ["DD Nagar Gate 2", "Pinto Park Chowk", "Morar Circle", "Balwant Nagar School Gate"],
-    pickupTime: "8:00 AM",
-    dropTime: "2:00 PM",
-    supervisorPhone: "+91-9183686765"
-  },
-  {
-    routeNumber: "Route C",
-    areaName: "City Centre, University Road, Alkapuri",
-    stops: ["City Centre Mall", "University Gate", "Alkapuri Main Stop", "Balwant Nagar School Gate"],
-    pickupTime: "8:25 AM",
-    dropTime: "1:35 PM",
-    supervisorPhone: "+91-9183686765"
-  }
-];
-
 export const DOWNLOADS_LIST: DownloadItem[] = [
   {
     id: "d1",
@@ -526,8 +498,8 @@ export const ADMISSION_FAQS = [
     answer: "We serve simple, fresh mid-morning snacks. If your child has allergies or specific food requirements, please let us know so we can prepare alternatives."
   },
   {
-    question: "Is there a safe transport bus service?",
-    answer: "Yes, we operate safe buses across major parts of Gwalior. A dedicated supervisor travels on every route to look after the children."
+    question: "What is the student-to-teacher ratio at EuroKids Balwant Nagar?",
+    answer: "We maintain an ideal low child-to-educator ratio to ensure every toddler receives individualized attention, care, and guidance throughout their day."
   }
 ];
 

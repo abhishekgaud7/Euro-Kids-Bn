@@ -10,7 +10,6 @@ import {
   MessageSquare,
   Baby,
   MapPin,
-  Bus,
   Clock,
   CheckCircle2,
   ChevronRight,
@@ -29,7 +28,6 @@ export const EnquiryDrawer: React.FC = () => {
   const [childAgeGroup, setChildAgeGroup] = useState('3.0 – 3.5 Years');
   const [program, setProgram] = useState('Nursery');
   const [locality, setLocality] = useState('Thatipur, Gwalior');
-  const [busNeeded, setBusNeeded] = useState(false);
   const [preferredTime, setPreferredTime] = useState('Morning (9 AM - 12 PM)');
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
@@ -64,7 +62,6 @@ export const EnquiryDrawer: React.FC = () => {
       program,
       childAge: childAgeGroup,
       locality,
-      busNeeded,
       preferredContactTime: preferredTime,
       message: message || undefined
     });
@@ -79,7 +76,6 @@ export const EnquiryDrawer: React.FC = () => {
       phone_number: phone,
       email_address: email || 'Not provided',
       locality: locality,
-      bus_needed: busNeeded ? 'Yes' : 'No',
       preferred_call_time: preferredTime,
       parent_message: message || 'None'
     });
@@ -269,37 +265,6 @@ export const EnquiryDrawer: React.FC = () => {
                   <div className="flex items-center gap-2 text-xs font-black uppercase text-emerald-900 tracking-wider">
                     <span className="w-5 h-5 rounded-full bg-emerald-400 text-slate-900 flex items-center justify-center text-[11px]">3</span>
                     <span>Preferences & Specific Queries</span>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200">
-                    <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
-                      <Bus className="w-4 h-4 text-sky-600" />
-                      <span>Require School Bus Transport Service?</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setBusNeeded(true)}
-                        className={`px-3 py-1 rounded-lg text-xs font-extrabold transition-all ${
-                          busNeeded
-                            ? 'bg-sky-500 text-white shadow-xs'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                        }`}
-                      >
-                        Yes 🚌
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setBusNeeded(false)}
-                        className={`px-3 py-1 rounded-lg text-xs font-extrabold transition-all ${
-                          !busNeeded
-                            ? 'bg-slate-700 text-white shadow-xs'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                        }`}
-                      >
-                        No
-                      </button>
-                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

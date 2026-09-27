@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   MessageSquare,
   MessageCircle,
-  Bus,
   Clock,
   MapPin,
   Printer,
@@ -164,7 +163,7 @@ export const EnquiryManager: React.FC = () => {
               <tr>
                 <th className="p-4">Child & Program</th>
                 <th className="p-4">Parent & Contact</th>
-                <th className="p-4">Locality & Transport</th>
+                <th className="p-4">Locality</th>
                 <th className="p-4">Quick Action buttons</th>
                 <th className="p-4">Status Tracker</th>
                 <th className="p-4 text-right">Delete</th>
@@ -209,28 +208,18 @@ export const EnquiryManager: React.FC = () => {
                       {e.email && <div className="text-[10px] text-slate-400">{e.email}</div>}
                     </td>
 
-                    {/* Locality & Transport */}
+                    {/* Locality */}
                     <td className="p-4">
                       <div className="flex items-center gap-1 font-semibold text-slate-800">
                         <MapPin className="w-3.5 h-3.5 text-rose-500 shrink-0" />
                         <span>{e.locality || 'Gwalior'}</span>
                       </div>
-                      <div className="mt-1 flex items-center gap-2">
-                        {e.busNeeded ? (
-                          <span className="bg-sky-100 text-sky-800 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border border-sky-200">
-                            <Bus className="w-3 h-3" /> Bus Required
-                          </span>
-                        ) : (
-                          <span className="bg-slate-100 text-slate-600 text-[10px] font-medium px-2 py-0.5 rounded-full">
-                            Self Transport
-                          </span>
-                        )}
-                        {e.preferredContactTime && (
-                          <span className="text-[10px] text-slate-400 font-medium hidden md:inline">
-                            • {e.preferredContactTime}
-                          </span>
-                        )}
-                      </div>
+                      {e.preferredContactTime && (
+                        <div className="mt-1 flex items-center gap-1 text-[10px] text-slate-500 font-medium">
+                          <Clock className="w-3 h-3 text-slate-400" />
+                          <span>{e.preferredContactTime}</span>
+                        </div>
+                      )}
                     </td>
 
                     {/* Direct One-Click WhatsApp & Call Buttons */}

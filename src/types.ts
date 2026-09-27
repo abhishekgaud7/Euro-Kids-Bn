@@ -64,15 +64,6 @@ export interface NewsEvent {
   image: string;
 }
 
-export interface BusRoute {
-  routeNumber: string;
-  areaName: string;
-  stops: string[];
-  pickupTime: string;
-  dropTime: string;
-  supervisorPhone: string;
-}
-
 export interface DownloadItem {
   id: string;
   title: string;
