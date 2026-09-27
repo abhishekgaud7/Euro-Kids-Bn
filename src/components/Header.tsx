@@ -489,13 +489,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 About Us
               </Link>
               <Link
-                to="/campus"
-                onClick={() => handleNavClick('campus')}
-                className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
-              >
-                Campus & Bus Routes
-              </Link>
-              <Link
                 to="/admissions"
                 onClick={() => handleNavClick('admissions')}
                 className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
@@ -515,13 +508,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
               >
                 Parent Reviews
-              </Link>
-              <Link
-                to="/contact"
-                onClick={() => handleNavClick('contact')}
-                className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
-              >
-                Contact Us
               </Link>
 
               <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
