@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Star, MessageSquare, Send, User, MapPin, Heart, Sparkles, Eye } from 'lucide-react';
+import { Star, Send, Sparkles, Eye } from 'lucide-react';
 import { useData } from '../contexts/DataContext';
 
 export const FeedbacksPage: React.FC = () => {
@@ -53,10 +52,9 @@ export const FeedbacksPage: React.FC = () => {
       {/* TESTIMONIALS WALL */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {testimonials.map((item) => (
-          <motion.div
+          <div
             key={item.id}
-            whileHover={{ y: -6 }}
-            className="bg-white rounded-3xl p-6 border border-slate-200 shadow-md flex flex-col justify-between"
+            className="bg-white rounded-3xl p-6 border border-slate-200 shadow-md flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg transition-[transform,box-shadow] duration-150"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -76,7 +74,7 @@ export const FeedbacksPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedSlip({ title: `${item.parentName} (${item.childNameAndGrade})`, image: item.feedbackImage! })}
-                  className="mb-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold hover:bg-emerald-100 transition-colors cursor-pointer"
+                  className="mb-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold hover:bg-emerald-100 transition-colors duration-100 cursor-pointer"
                 >
                   <Sparkles className="w-3 h-3 text-emerald-500" />
                   <span>Verified Form Slip</span>
@@ -90,17 +88,17 @@ export const FeedbacksPage: React.FC = () => {
               <p className="text-[11px] text-slate-500 font-medium">{item.childNameAndGrade}</p>
               <p className="text-[10px] text-amber-600 font-semibold">{item.locality}</p>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
 
       {/* FEEDBACK SLIP LIGHTBOX MODAL */}
       {selectedSlip && (
-        <div 
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+        <div
+          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
           onClick={() => setSelectedSlip(null)}
         >
-          <div 
+          <div
             className="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl relative space-y-4 max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
@@ -118,10 +116,11 @@ export const FeedbacksPage: React.FC = () => {
               </button>
             </div>
             <div className="overflow-auto rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-center p-2">
-              <img 
-                src={selectedSlip.image} 
-                alt={selectedSlip.title} 
-                className="max-h-[65vh] w-auto object-contain rounded-xl shadow-inner" 
+              <img
+                src={selectedSlip.image}
+                alt={selectedSlip.title}
+                decoding="async"
+                className="max-h-[65vh] w-auto object-contain rounded-xl shadow-inner"
               />
             </div>
           </div>
@@ -204,7 +203,7 @@ export const FeedbacksPage: React.FC = () => {
 
           <button
             type="submit"
-            className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md transition-colors duration-100 flex items-center justify-center gap-2 cursor-pointer"
           >
             <Send className="w-4 h-4" />
             <span>Post Parent Review</span>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ShieldCheck, ExternalLink, Sparkles } from 'lucide-react';
 import { useData } from '../contexts/DataContext';
+import { prefetchRoute } from '../utils/routePrefetch';
 
 export const Footer: React.FC = () => {
   const { schoolInfo, openBookVisit, openEnquiryDrawer } = useData();
@@ -19,6 +20,8 @@ export const Footer: React.FC = () => {
               <img
                 src="/images/eurokids-logo.jpg"
                 alt="EuroKids Pre-School Balwant Nagar, Gwalior"
+                loading="lazy"
+                decoding="async"
                 className="h-12 sm:h-14 w-auto object-contain"
               />
             </Link>
@@ -35,16 +38,19 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link to="/about" className="hover:text-amber-400 transition-colors">About Us</Link>
+                <Link to="/about" onMouseEnter={() => prefetchRoute('about')} className="hover:text-amber-400 transition-colors duration-100">About Us</Link>
               </li>
               <li>
-                <Link to="/admissions" className="hover:text-amber-400 transition-colors">Admission Process & Fees</Link>
+                <Link to="/admissions" onMouseEnter={() => prefetchRoute('admissions')} className="hover:text-amber-400 transition-colors duration-100">Admission Process & Fees</Link>
               </li>
               <li>
-                <Link to="/gallery" className="hover:text-amber-400 transition-colors">Photo Gallery</Link>
+                <Link to="/gallery" onMouseEnter={() => prefetchRoute('gallery')} className="hover:text-amber-400 transition-colors duration-100">Photo Gallery</Link>
               </li>
               <li>
-                <Link to="/feedbacks" className="hover:text-amber-400 transition-colors">Parent Testimonials</Link>
+                <Link to="/feedbacks" onMouseEnter={() => prefetchRoute('feedbacks')} className="hover:text-amber-400 transition-colors duration-100">Parent Testimonials</Link>
+              </li>
+              <li>
+                <Link to="/contact" onMouseEnter={() => prefetchRoute('contact')} className="hover:text-amber-400 transition-colors duration-100">Contact & Directions</Link>
               </li>
             </ul>
           </div>
@@ -61,13 +67,13 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href={`tel:${schoolInfo.phone}`} className="hover:text-amber-400 transition-colors">
+                <a href={`tel:${schoolInfo.phone}`} className="hover:text-amber-400 transition-colors duration-100">
                   {schoolInfo.phone}
                 </a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href={`mailto:${schoolInfo.email}`} className="hover:text-amber-400 transition-colors">
+                <a href={`mailto:${schoolInfo.email}`} className="hover:text-amber-400 transition-colors duration-100">
                   {schoolInfo.email}
                 </a>
               </div>
@@ -85,7 +91,7 @@ export const Footer: React.FC = () => {
                 href={schoolInfo.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 transition-colors"
+                className="text-[11px] font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 transition-colors duration-100"
               >
                 <span>Full Map</span>
                 <ExternalLink className="w-3 h-3" />
@@ -104,7 +110,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Key Points Trust Strip: in a single line to save vertical space */}
+        {/* Key Points Trust Strip */}
         <div className="py-2.5 px-3 sm:px-4 rounded-xl bg-slate-800/80 border border-slate-700/60 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-slate-300 mb-6">
           <div className="inline-flex items-center gap-1.5 text-emerald-400">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
@@ -128,11 +134,11 @@ export const Footer: React.FC = () => {
         <div className="pt-4 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} EuroKids Balwant Nagar, Gwalior. All Rights Reserved.</p>
           <div className="flex items-center gap-4">
-            <button onClick={openEnquiryDrawer} className="hover:text-amber-400 transition-colors">
+            <button type="button" onClick={openEnquiryDrawer} className="hover:text-amber-400 transition-colors duration-100 cursor-pointer">
               Admission Enquiry
             </button>
             <span>•</span>
-            <button onClick={openBookVisit} className="hover:text-amber-400 transition-colors">
+            <button type="button" onClick={openBookVisit} className="hover:text-amber-400 transition-colors duration-100 cursor-pointer">
               Book Walkthrough
             </button>
           </div>

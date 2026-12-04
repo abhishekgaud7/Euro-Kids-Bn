@@ -55,15 +55,6 @@ export interface Testimonial {
   feedbackImage?: string;
 }
 
-export interface NewsEvent {
-  id: string;
-  title: string;
-  category: string;
-  date: string;
-  excerpt: string;
-  image: string;
-}
-
 export interface DownloadItem {
   id: string;
   title: string;
@@ -113,5 +104,3 @@ export interface SchoolInfo {
   mapCoordinates: { lat: number; lng: number };
   stats: { label: string; value: string }[];
 }
-
-export type ThemeMode = 'yellow' | 'blue' | 'green' | 'pink';

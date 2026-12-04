@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users, MessageSquare, Image as ImageIcon, Sparkles, Clock, CheckCircle2, ArrowRight, Phone, MessageCircle, Download } from 'lucide-react';
+import { Users, MessageSquare, Image as ImageIcon, Sparkles, CheckCircle2, ArrowRight, Phone, MessageCircle } from 'lucide-react';
 import { useData } from '../../contexts/DataContext';
 
 interface AdminDashboardProps {
@@ -7,10 +7,9 @@ interface AdminDashboardProps {
 }
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) => {
-  const { enquiries, testimonials, galleryItems, schoolInfo } = useData();
+  const { enquiries, testimonials, galleryItems } = useData();
 
   const newEnquiriesCount = enquiries.filter(e => e.status === 'New').length;
-  const visitedCount = enquiries.filter(e => e.status === 'Visited').length;
   const enrolledCount = enquiries.filter(e => e.status === 'Enrolled').length;
 
   return (

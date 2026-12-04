@@ -1,17 +1,14 @@
 import React, { useState, useRef } from 'react';
-import { 
-  Star, 
-  Trash2, 
-  MessageSquare, 
-  Plus, 
-  Upload, 
-  Sparkles, 
-  Edit2, 
-  Eye, 
-  X, 
-  CheckCircle2, 
-  FileText, 
-  Image as ImageIcon,
+import {
+  Star,
+  Trash2,
+  Plus,
+  Upload,
+  Sparkles,
+  Edit2,
+  X,
+  CheckCircle2,
+  FileText,
   Calendar,
   User,
   MapPin

@@ -6,9 +6,7 @@ import {
   Image as ImageIcon,
   Settings,
   LogOut,
-  Globe,
-  Sparkles,
-  ShieldCheck
+  Globe
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 

@@ -3,14 +3,9 @@ import {
   Search,
   Trash2,
   Phone,
-  Mail,
-  Filter,
-  CheckCircle2,
-  MessageSquare,
   MessageCircle,
   Clock,
   MapPin,
-  Printer,
   Download,
   User,
   Baby,
@@ -18,12 +13,10 @@ import {
 } from 'lucide-react';
 import { useData } from '../../contexts/DataContext';
 import { Enquiry } from '../../types';
-import { jsPDF } from 'jspdf';
-import autoTable from 'jspdf-autotable';
 import toast from 'react-hot-toast';
 
 export const EnquiryManager: React.FC = () => {
-  const { enquiries, updateEnquiryStatus, deleteEnquiry, schoolInfo } = useData();
+  const { enquiries, updateEnquiryStatus, deleteEnquiry } = useData();
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('All');
   const [localityFilter, setLocalityFilter] = useState<string>('All');
@@ -50,9 +43,12 @@ export const EnquiryManager: React.FC = () => {
     return `https://wa.me/${phoneWithCountry}?text=${text}`;
   };
 
-  // Export Enquiries List to PDF for Owner
-  const exportPDF = () => {
+  const exportPDF = async () => {
     try {
+      const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+        import('jspdf'),
+        import('jspdf-autotable')
+      ]);
       const doc = new jsPDF();
       doc.setFillColor(245, 158, 11); // Amber
       doc.rect(0, 0, 210, 25, 'F');

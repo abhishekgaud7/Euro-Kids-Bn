@@ -1,6 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Sparkles, CheckCircle2, Clock, Users, ArrowRight, BookOpen, Star, HelpCircle } from 'lucide-react';
+import { CheckCircle2, Clock, ArrowRight } from 'lucide-react';
 import { PROGRAMS_DATA } from '../data/schoolData';
 import { useData } from '../contexts/DataContext';
 
@@ -30,14 +29,9 @@ export const ProgramsPage: React.FC = () => {
           const isEven = idx % 2 === 0;
 
           return (
-            <motion.div
+            <div
               key={prog.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className={`bg-white rounded-3xl p-6 md:p-10 border border-slate-200 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${
-                isEven ? '' : 'lg:flex-row-reverse'
-              }`}
+              className="bg-white rounded-3xl p-6 md:p-10 border border-slate-200 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
             >
               <div className={`lg:col-span-6 space-y-5 ${isEven ? '' : 'lg:order-2'}`}>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -101,8 +95,9 @@ export const ProgramsPage: React.FC = () => {
                   </span>
 
                   <button
+                    type="button"
                     onClick={openEnquiryDrawer}
-                    className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center gap-2 shadow-md transition-all hover:scale-105"
+                    className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center gap-2 shadow-md transition-[background-color,transform] duration-100 hover:scale-105 cursor-pointer"
                   >
                     <span>Enquire for {prog.name}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -111,15 +106,17 @@ export const ProgramsPage: React.FC = () => {
               </div>
 
               <div className={`lg:col-span-6 ${isEven ? '' : 'lg:order-1'}`}>
-                <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-100 h-80 lg:h-96">
+                <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-100 h-80 lg:h-96 bg-slate-100">
                   <img
                     src={prog.image}
                     alt={prog.name}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </section>
@@ -132,8 +129,9 @@ export const ProgramsPage: React.FC = () => {
         </p>
         <div className="pt-2 flex justify-center gap-4">
           <button
+            type="button"
             onClick={openBookVisit}
-            className="px-6 py-3 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-xs hover:bg-amber-300 transition-colors shadow-lg"
+            className="px-6 py-3 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-xs hover:bg-amber-300 transition-colors duration-100 shadow-lg cursor-pointer"
           >
             Book Campus Tour
           </button>

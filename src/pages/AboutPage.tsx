@@ -1,24 +1,18 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   Heart,
   BookOpen,
-  Award,
   Users,
   Sun,
   Coffee,
   Trees,
   Palette,
-  ShieldCheck,
   Sparkles,
   CheckCircle2,
   Brain,
   Activity,
-  Music,
   Lightbulb,
-  Eye,
-  Layers,
-  Compass
+  Eye
 } from 'lucide-react';
 import { DAY_ROUTINE, FACULTY_MEMBERS, HEUREKA_CURRICULUM } from '../data/schoolData';
 import { useData } from '../contexts/DataContext';
@@ -54,7 +48,7 @@ export const AboutPage: React.FC = () => {
 
   const filteredQuotients = activeQuotientTab === 'all'
     ? HEUREKA_CURRICULUM
-    : HEUREKA_CURRICULUM.filter(q => q.id === activeQuotientTab);
+    : HEUREKA_CURRICULUM.filter((q) => q.id === activeQuotientTab);
 
   return (
     <div className="space-y-16 py-6 md:py-10">
@@ -92,7 +86,7 @@ export const AboutPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowBrochureModal(true)}
-            className="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition-all shadow-md hover:scale-105 flex items-center gap-2 shrink-0 cursor-pointer"
+            className="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition-[background-color,transform] duration-100 shadow-md hover:scale-105 flex items-center gap-2 shrink-0 cursor-pointer"
           >
             <Eye className="w-4 h-4" />
             <span>View Official Brochure Poster</span>
@@ -104,7 +98,7 @@ export const AboutPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveQuotientTab('all')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors duration-100 cursor-pointer ${
               activeQuotientTab === 'all'
                 ? 'bg-[#002D80] text-white shadow-md'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -117,7 +111,7 @@ export const AboutPage: React.FC = () => {
               key={q.id}
               type="button"
               onClick={() => setActiveQuotientTab(q.id)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors duration-100 cursor-pointer ${
                 activeQuotientTab === q.id
                   ? 'bg-[#002D80] text-white shadow-md'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -133,10 +127,9 @@ export const AboutPage: React.FC = () => {
           {filteredQuotients.map((q) => {
             const QIcon = getQuotientIcon(q.id);
             return (
-              <motion.div
+              <div
                 key={q.id}
-                whileHover={{ y: -4 }}
-                className="bg-slate-50/80 rounded-3xl p-6 border-2 border-slate-200 hover:border-[#0B43A1] transition-all flex flex-col justify-between shadow-xs hover:shadow-md"
+                className="bg-slate-50/80 rounded-3xl p-6 border-2 border-slate-200 hover:-translate-y-1 hover:border-[#0B43A1] transition-[transform,border-color,box-shadow] duration-150 flex flex-col justify-between shadow-xs hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -172,7 +165,7 @@ export const AboutPage: React.FC = () => {
                 <div className="mt-5 pt-3 border-t border-slate-200/60 text-[10px] text-slate-400 font-bold uppercase tracking-wider text-right">
                   {q.modules.length} {q.modules.length === 1 ? 'Core Module' : 'Dedicated Modules'}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -181,7 +174,7 @@ export const AboutPage: React.FC = () => {
       {/* BROCHURE POSTER LIGHTBOX MODAL */}
       {showBrochureModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
           onClick={() => setShowBrochureModal(false)}
         >
           <div
@@ -205,6 +198,7 @@ export const AboutPage: React.FC = () => {
               <img
                 src="/images/feedbacks/curriculum-heureka.jpeg"
                 alt="EuroKids Heureka Curriculum"
+                decoding="async"
                 className="max-h-[72vh] w-auto object-contain rounded-xl shadow-inner"
               />
             </div>
@@ -230,10 +224,9 @@ export const AboutPage: React.FC = () => {
           {DAY_ROUTINE.map((step, idx) => {
             const IconComp = getRoutineIcon(step.iconName);
             return (
-              <motion.div
+              <div
                 key={idx}
-                whileHover={{ x: 6 }}
-                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl bg-slate-50 hover:bg-amber-50/80 border border-slate-200 hover:border-amber-300 transition-all"
+                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl bg-slate-50 hover:bg-amber-50/80 border border-slate-200 hover:border-amber-300 hover:translate-x-1.5 transition-[transform,background-color,border-color] duration-150"
               >
                 <div className="w-16 text-xs font-black text-amber-600 bg-amber-100 px-3 py-1.5 rounded-xl text-center shrink-0">
                   {step.time}
@@ -247,7 +240,7 @@ export const AboutPage: React.FC = () => {
                   <h4 className="text-base font-extrabold text-slate-900">{step.title}</h4>
                   <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{step.description}</p>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -261,6 +254,8 @@ export const AboutPage: React.FC = () => {
               <img
                 src={FACULTY_MEMBERS[0].image}
                 alt={FACULTY_MEMBERS[0].name}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-80 object-cover"
               />
             </div>

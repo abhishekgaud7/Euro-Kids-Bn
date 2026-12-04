@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Camera } from 'lucide-react';
 
 export interface PhotoSlide {
@@ -76,13 +75,15 @@ export const HeroPhotoSlider: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Preload images for instant rendering
+  // Preload only adjacent slides (next & prev) to keep initial load fast & clicks instant
   useEffect(() => {
-    PHOTO_SLIDES.forEach((slide) => {
+    const nextIdx = (currentIndex + 1) % PHOTO_SLIDES.length;
+    const prevIdx = (currentIndex - 1 + PHOTO_SLIDES.length) % PHOTO_SLIDES.length;
+    [nextIdx, prevIdx].forEach((idx) => {
       const img = new Image();
-      img.src = slide.image;
+      img.src = PHOTO_SLIDES[idx].image;
     });
-  }, []);
+  }, [currentIndex]);
 
   // Auto-slide effect every 4 seconds
   useEffect(() => {
@@ -113,21 +114,15 @@ export const HeroPhotoSlider: React.FC = () => {
     >
       {/* High-Resolution Side-by-Side Fixed Proportional Slider */}
       <div className="relative h-[300px] sm:h-[360px] lg:h-[400px] w-full overflow-hidden bg-slate-950">
-        {/* High Quality Crisp Image Slide */}
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={`img-${currentSlide.id}`}
-            src={currentSlide.image}
-            alt={currentSlide.caption}
-            loading="eager"
-            decoding="async"
-            initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="w-full h-full object-cover object-center"
-          />
-        </AnimatePresence>
+        <img
+          key={currentSlide.id}
+          src={currentSlide.image}
+          alt={currentSlide.caption}
+          loading="eager"
+          decoding="async"
+          fetchPriority={currentIndex === 0 ? 'high' : 'auto'}
+          className="w-full h-full object-cover object-center transition-opacity duration-150"
+        />
 
         {/* Top Badges Overlay */}
         <div className="absolute top-3.5 left-3.5 z-20 flex items-center gap-2">
@@ -135,28 +130,30 @@ export const HeroPhotoSlider: React.FC = () => {
             <Camera className="w-3.5 h-3.5 text-slate-950" />
             <span>EuroKids Campus</span>
           </span>
-          <span className="bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-full hidden sm:inline-block border border-white/20">
+          <span className="bg-slate-900/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-full hidden sm:inline-block border border-white/20">
             {currentSlide.tag}
           </span>
         </div>
 
         {/* Counter Top Right */}
-        <div className="absolute top-3.5 right-3.5 z-20 bg-slate-900/80 backdrop-blur-md text-white text-xs font-black px-3 py-1 rounded-full border border-white/20 shadow-md">
+        <div className="absolute top-3.5 right-3.5 z-20 bg-slate-900/85 text-white text-xs font-black px-3 py-1 rounded-full border border-white/20 shadow-md">
           {currentIndex + 1} / {PHOTO_SLIDES.length}
         </div>
 
         {/* Navigation Arrows */}
         <button
+          type="button"
           onClick={goToPrev}
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-2xl bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center border border-white/20 shadow-xl transition-all opacity-80 hover:opacity-100 hover:scale-105"
+          className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-2xl bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center border border-white/20 shadow-xl transition-transform duration-100 opacity-85 hover:opacity-100 hover:scale-105 cursor-pointer"
           aria-label="Previous Photo"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
 
         <button
+          type="button"
           onClick={goToNext}
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-2xl bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center border border-white/20 shadow-xl transition-all opacity-80 hover:opacity-100 hover:scale-105"
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-2xl bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center border border-white/20 shadow-xl transition-transform duration-100 opacity-85 hover:opacity-100 hover:scale-105 cursor-pointer"
           aria-label="Next Photo"
         >
           <ChevronRight className="w-5 h-5" />
@@ -171,9 +168,10 @@ export const HeroPhotoSlider: React.FC = () => {
           <div className="flex items-center gap-1.5">
             {PHOTO_SLIDES.map((_, idx) => (
               <button
+                type="button"
                 key={idx}
                 onClick={() => setCurrentIndex(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
+                className={`h-1.5 rounded-full transition-all duration-150 cursor-pointer ${
                   currentIndex === idx ? 'w-6 bg-amber-400' : 'w-1.5 bg-white/40 hover:bg-white/70'
                 }`}
                 aria-label={`Go to slide ${idx + 1}`}

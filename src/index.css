@@ -4,20 +4,6 @@
   :root {
     --font-heading: 'Manrope', sans-serif;
     --font-body: 'Plus Jakarta Sans', sans-serif;
-
-    /* Exact Official EuroKids International Brand Palette */
-    --eurokids-navy: #002d80;
-    --eurokids-royal: #0b43a1;
-    --eurokids-yellow: #ffc72c;
-    --eurokids-sky: #00a3e0;
-    --eurokids-red: #e40046;
-
-    --primary: #0b43a1;
-    --primary-hover: #002d80;
-    --primary-light: #eff6ff;
-    --primary-bg: #f8fafc;
-    --accent: #ffc72c;
-    --ring: #0b43a1;
   }
 
   body {
@@ -27,89 +13,18 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
   }
-}
 
-/* Color Themes CSS Variable Definitions */
-[data-theme="blue"], :root {
-  --primary: #0b43a1;
-  --primary-hover: #002d80;
-  --primary-light: #eff6ff;
-  --primary-bg: #f8fafc;
-  --accent: #ffc72c;
-  --ring: #0b43a1;
-}
-
-[data-theme="yellow"] {
-  --primary: #ffc72c;
-  --primary-hover: #f59e0b;
-  --primary-light: #fef3c7;
-  --primary-bg: #fffbeb;
-  --accent: #e40046;
-  --ring: #ffc72c;
-}
-
-[data-theme="green"] {
-  --primary: #10b981;
-  --primary-hover: #059669;
-  --primary-light: #d1fae5;
-  --primary-bg: #ecfdf5;
-  --accent: #8b5cf6;
-  --ring: #10b981;
-}
-
-[data-theme="pink"] {
-  --primary: #e40046;
-  --primary-hover: #be123c;
-  --primary-light: #fce7f3;
-  --primary-bg: #fdf2f8;
-  --accent: #00a3e0;
-  --ring: #e40046;
-}
-
-/* Background floating doodle keyframes */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(3deg);
+  button, a, select, input[type="range"] {
+    touch-action: manipulation;
   }
 }
 
-@keyframes pulse-slow {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(1.05);
-    opacity: 1;
-  }
-}
-
-.animate-float-slow {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float 8s ease-in-out infinite 2s;
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 4s ease-in-out infinite;
-}
-
-/* Glassmorphism utils */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(226, 232, 240, 0.95);
 }
 
 .glass-dropdown {
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
 }

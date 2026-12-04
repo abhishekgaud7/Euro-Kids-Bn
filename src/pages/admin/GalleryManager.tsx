@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Plus, Trash2, Image as ImageIcon, Upload, Sparkles, RefreshCw, Edit2 } from 'lucide-react';
+import { Plus, Trash2, Upload, Sparkles, RefreshCw } from 'lucide-react';
 import { useData } from '../../contexts/DataContext';
 import toast from 'react-hot-toast';
 

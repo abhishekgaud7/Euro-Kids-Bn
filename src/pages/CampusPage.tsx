@@ -1,6 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { ShieldCheck, CheckCircle2, Sparkles, MapPin, Eye, Camera, HeartPulse } from 'lucide-react';
+import { ShieldCheck, CheckCircle2, Camera, HeartPulse } from 'lucide-react';
 import { FACILITIES } from '../data/schoolData';
 
 export const CampusPage: React.FC = () => {
@@ -31,20 +30,21 @@ export const CampusPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {FACILITIES.map((facility) => (
-            <motion.div
+          {FACILITIES.map((facility, idx) => (
+            <div
               key={facility.id}
-              whileHover={{ y: -6 }}
-              className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-lg flex flex-col justify-between"
+              className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-lg flex flex-col justify-between hover:-translate-y-1 hover:shadow-xl transition-[transform,box-shadow] duration-150"
             >
               <div>
-                <div className="relative h-48">
+                <div className="relative h-48 bg-slate-100">
                   <img
                     src={facility.image}
                     alt={facility.title}
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
-                  <span className="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-md">
+                  <span className="absolute top-3 right-3 bg-slate-900/85 text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-md">
                     {facility.category}
                   </span>
                 </div>
@@ -64,7 +64,7 @@ export const CampusPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>

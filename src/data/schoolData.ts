@@ -4,7 +4,6 @@ import {
   CampusFacility,
   FacultyMember,
   Testimonial,
-  NewsEvent,
   DownloadItem,
   GalleryImage,
   SchoolInfo
@@ -294,33 +293,6 @@ export const TESTIMONIALS: Testimonial[] = [
     rating: 5,
     date: "August 2026",
     isApproved: true
-  }
-];
-
-export const LATEST_NEWS: NewsEvent[] = [
-  {
-    id: "news-1",
-    title: "Admissions Open for 2026-27",
-    category: "Admission",
-    date: "July 2026",
-    excerpt: "Admissions are open for Playgroup, Nursery, and KG programs. Feel free to schedule a walkthrough of our classrooms.",
-    image: "/images/slider/slide1.jpg"
-  },
-  {
-    id: "news-2",
-    title: "Creative Painting and Art Day",
-    category: "Activity",
-    date: "July 2026",
-    excerpt: "Children enjoyed a beautiful day painting, hand-printing, and constructing paper crafts in our creative art zone.",
-    image: "/images/slider/slide2.jpg"
-  },
-  {
-    id: "news-3",
-    title: "Parents Storytelling Circle",
-    category: "Community",
-    date: "June 2026",
-    excerpt: "A warm storytelling workshop bringing families and educators together to discuss reading aloud to children.",
-    image: "/images/slider/slide3.jpg"
   }
 ];
 

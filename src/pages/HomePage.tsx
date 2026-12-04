@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Sparkles, Calendar, CheckCircle2, ArrowRight, Star, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -8,6 +7,7 @@ import { AgeFinderQuiz } from '../components/AgeFinderQuiz';
 
 import { useData } from '../contexts/DataContext';
 import { PROGRAMS_DATA, HEUREKA_CURRICULUM } from '../data/schoolData';
+import { prefetchRoute } from '../utils/routePrefetch';
 
 interface HomePageProps {
   onNavigateTab: (tabId: string) => void;
@@ -19,18 +19,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
 
   return (
     <div className="space-y-10 py-4 md:py-6">
-      {/* 1. SIDE-BY-SIDE (AAMNE-SAMNE) GRAND HERO BANNER */}
       <section className="relative rounded-3xl bg-gradient-to-br from-[#002D80] via-[#0B43A1] to-blue-900 p-6 sm:p-8 lg:p-10 overflow-hidden shadow-2xl border-4 border-white text-white">
-        {/* Animated Background Doodles */}
-        <div className="absolute top-6 left-10 w-24 h-24 bg-white/10 rounded-full blur-xl animate-float-slow pointer-events-none" />
-        <div className="absolute bottom-10 right-12 w-32 h-32 bg-sky-400/20 rounded-full blur-2xl animate-float-delayed pointer-events-none" />
-
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          {/* Left Column: Headline, CTAs, Stats & Bulletins */}
           <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 bg-amber-400 text-slate-950 px-4 py-1.5 rounded-full text-xs font-black shadow-md">
-              <Sparkles className="w-4 h-4 text-slate-950 animate-spin" />
+              <Sparkles className="w-4 h-4 text-slate-950" />
               <span>Admissions Open 2026-27 • Balwant Nagar, Gwalior</span>
             </div>
 
@@ -44,8 +37,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
+                type="button"
                 onClick={openEnquiryDrawer}
-                className="px-7 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow-xl hover:shadow-2xl transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
+                className="px-7 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow-xl hover:shadow-2xl transition-[background-color,transform] duration-100 hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Apply for Admissions</span>
@@ -53,8 +47,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
               </button>
 
               <button
+                type="button"
                 onClick={openBookVisit}
-                className="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-[#002D80] font-extrabold text-sm border-2 border-white shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
+                className="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-[#002D80] font-extrabold text-sm border-2 border-white shadow-md hover:shadow-lg transition-[background-color,transform] duration-100 hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
               >
                 <Calendar className="w-4 h-4 text-[#0B43A1]" />
                 <span>Book Walkthrough</span>
@@ -64,56 +59,52 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
             {/* Quick Stats Grid */}
             <div className="pt-3 border-t border-white/20 grid grid-cols-2 sm:grid-cols-4 gap-3">
               {schoolInfo.stats.map((stat, idx) => (
-                <div key={idx} className="bg-white/10 backdrop-blur-xs p-2.5 rounded-2xl border border-white/20">
+                <div key={idx} className="bg-white/12 p-2.5 rounded-2xl border border-white/20">
                   <p className="text-xs font-extrabold text-amber-300 leading-tight">{stat.value}</p>
                   <p className="text-[10px] text-slate-200 font-semibold mt-0.5">{stat.label}</p>
                 </div>
               ))}
             </div>
 
-            {/* Safety & Quality Bulletins from Official Flyer */}
+            {/* Safety & Quality Bulletins */}
             <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-bold text-slate-100">
-              <div className="flex items-center gap-1.5 bg-white/10 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20">
+              <div className="flex items-center gap-1.5 bg-white/12 px-2.5 py-1 rounded-full border border-white/20">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>100% CCTV & Police Verified Staff</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white/10 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20">
+              <div className="flex items-center gap-1.5 bg-white/12 px-2.5 py-1 rounded-full border border-white/20">
                 <CheckCircle2 className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                 <span>TUV Certified Centre (Fire Safety)</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white/10 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20">
+              <div className="flex items-center gap-1.5 bg-white/12 px-2.5 py-1 rounded-full border border-white/20">
                 <CheckCircle2 className="w-3.5 h-3.5 text-sky-300 shrink-0" />
                 <span>All AC Classes & 24x7 DG Power Backup</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white/10 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20">
+              <div className="flex items-center gap-1.5 bg-white/12 px-2.5 py-1 rounded-full border border-white/20">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
                 <span>Open Green Play Garden</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white/10 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20">
+              <div className="flex items-center gap-1.5 bg-white/12 px-2.5 py-1 rounded-full border border-white/20">
                 <CheckCircle2 className="w-3.5 h-3.5 text-pink-300 shrink-0" />
                 <span>Experienced Teachers (10+ Yrs)</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-white/10 backdrop-blur-xs px-2.5 py-1 rounded-full border border-white/20">
+              <div className="flex items-center gap-1.5 bg-white/12 px-2.5 py-1 rounded-full border border-white/20">
                 <CheckCircle2 className="w-3.5 h-3.5 text-purple-300 shrink-0" />
                 <span>Heureka Pedagogy (Harvard Zero Project)</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: High-Res Hero Photo Slider (AAMNE-SAMNE) */}
           <div className="lg:col-span-5 w-full">
             <HeroPhotoSlider />
           </div>
-
         </div>
       </section>
 
-      {/* 2. AGE FINDER QUIZ SECTION */}
       <section>
         <AgeFinderQuiz />
       </section>
 
-      {/* 3. PROGRAMS OVERVIEW CARDS */}
       <section className="space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <span className="bg-blue-100 text-[#002D80] text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider border border-blue-200">
@@ -129,10 +120,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {PROGRAMS_DATA.map((prog) => (
-            <motion.div
+            <div
               key={prog.id}
-              whileHover={{ y: -6, scale: 1.02 }}
-              className="bg-white rounded-3xl p-6 border border-slate-200 shadow-lg flex flex-col justify-between group hover:border-[#0B43A1] hover:shadow-xl transition-all"
+              className="bg-white rounded-3xl p-6 border border-slate-200 shadow-lg flex flex-col justify-between group hover:-translate-y-1 hover:border-[#0B43A1] hover:shadow-xl transition-[transform,border-color,box-shadow] duration-150"
             >
               <div>
                 <div className="relative rounded-2xl overflow-hidden mb-4 h-48 bg-slate-100">
@@ -141,9 +131,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
                     alt={prog.name}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                   />
-                  <span className="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-[#002D80] text-[11px] font-black px-2.5 py-1 rounded-lg shadow-sm border border-blue-100">
+                  <span className="absolute top-3 right-3 bg-white/95 text-[#002D80] text-[11px] font-black px-2.5 py-1 rounded-lg shadow-sm border border-blue-100">
                     {prog.badge}
                   </span>
                 </div>
@@ -152,7 +142,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
                   Age: {prog.ageGroup}
                 </span>
 
-                <h3 className="text-xl font-black text-slate-900 mb-1 group-hover:text-[#002D80] transition-colors">
+                <h3 className="text-xl font-black text-slate-900 mb-1 group-hover:text-[#002D80] transition-colors duration-100">
                   {prog.name}
                 </h3>
                 <p className="text-xs text-slate-500 font-medium mb-4 line-clamp-2">
@@ -173,21 +163,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
                 <span className="text-[11px] text-slate-400 font-bold">{prog.timing}</span>
                 <Link
                   to="/programs"
+                  onMouseEnter={() => prefetchRoute('programs')}
+                  onClick={() => onNavigateTab('programs')}
                   className="text-xs font-extrabold text-[#0B43A1] hover:text-[#002D80] flex items-center gap-1"
                 >
                   <span>Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
 
       {/* 4. HEUREKA CURRICULUM HINT PREVIEW */}
       <section className="bg-gradient-to-br from-[#002D80] via-[#0B43A1] to-blue-950 rounded-3xl p-6 md:p-10 text-white relative overflow-hidden shadow-xl border-4 border-white">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
-
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 border-b border-blue-700/50 pb-6 relative z-10">
           <div>
             <div className="inline-flex items-center gap-2 bg-amber-400 text-slate-950 text-xs font-black px-3.5 py-1 rounded-full shadow-sm mb-2">
@@ -203,7 +193,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
           </div>
           <Link
             to="/about"
-            className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs self-start md:self-auto transition-all shadow-md hover:scale-105 flex items-center gap-1.5 shrink-0"
+            onMouseEnter={() => prefetchRoute('about')}
+            onClick={() => onNavigateTab('about')}
+            className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs self-start md:self-auto transition-[background-color,transform] duration-100 shadow-md hover:scale-105 flex items-center gap-1.5 shrink-0"
           >
             <span>Explore All 5 Quotients</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -215,13 +207,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
             <Link
               key={q.id}
               to="/about"
-              className="bg-white/10 hover:bg-white/20 backdrop-blur-xs p-4 rounded-2xl border border-white/15 transition-all hover:translate-y-[-4px] group flex flex-col justify-between"
+              onMouseEnter={() => prefetchRoute('about')}
+              onClick={() => onNavigateTab('about')}
+              className="bg-white/12 hover:bg-white/20 p-4 rounded-2xl border border-white/15 transition-[background-color,transform] duration-150 hover:-translate-y-1 group flex flex-col justify-between"
             >
               <div>
                 <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${q.badgeBg} ${q.textColor} inline-block mb-2`}>
-                  {q.quotient.replace(" Quotient", " (Q)")}
+                  {q.quotient.replace(' Quotient', ' (Q)')}
                 </span>
-                <h4 className="text-sm font-extrabold text-white group-hover:text-amber-300 transition-colors">
+                <h4 className="text-sm font-extrabold text-white group-hover:text-amber-300 transition-colors duration-100">
                   {q.quotient}
                 </h4>
                 <p className="text-[11px] text-blue-100 font-medium mt-1 leading-snug">
@@ -230,7 +224,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
               </div>
               <div className="mt-3 pt-2.5 border-t border-white/10">
                 <p className="text-[10px] font-bold text-amber-300 line-clamp-1">
-                  {q.modules.map(m => m.name).join(" • ")}
+                  {q.modules.map((m) => m.name).join(' • ')}
                 </p>
               </div>
             </Link>
@@ -266,7 +260,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
                   <button
                     type="button"
                     onClick={() => setSelectedSlip({ title: `${item.parentName} (${item.childNameAndGrade})`, image: item.feedbackImage! })}
-                    className="mb-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold hover:bg-emerald-100 transition-colors cursor-pointer"
+                    className="mb-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold hover:bg-emerald-100 transition-colors duration-100 cursor-pointer"
                   >
                     <Sparkles className="w-3 h-3 text-emerald-500" />
                     <span>Verified Form Slip</span>
@@ -287,11 +281,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
 
       {/* FEEDBACK SLIP LIGHTBOX MODAL */}
       {selectedSlip && (
-        <div 
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+        <div
+          className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
           onClick={() => setSelectedSlip(null)}
         >
-          <div 
+          <div
             className="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl relative space-y-4 max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
@@ -309,10 +303,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
               </button>
             </div>
             <div className="overflow-auto rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-center p-2">
-              <img 
-                src={selectedSlip.image} 
-                alt={selectedSlip.title} 
-                className="max-h-[65vh] w-auto object-contain rounded-xl shadow-inner" 
+              <img
+                src={selectedSlip.image}
+                alt={selectedSlip.title}
+                decoding="async"
+                className="max-h-[65vh] w-auto object-contain rounded-xl shadow-inner"
               />
             </div>
           </div>

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Calculator, Sparkles, ArrowRight, CheckCircle2, Baby, Smile, GraduationCap, Award } from 'lucide-react';
 import { PROGRAMS_DATA } from '../data/schoolData';
 import { ProgramItem } from '../types';
@@ -59,10 +58,6 @@ export const AgeFinderQuiz: React.FC = () => {
 
   return (
     <div className="bg-gradient-to-br from-blue-50 via-white to-sky-50 rounded-3xl p-6 md:p-8 border-2 border-blue-200 shadow-xl relative overflow-hidden">
-      {/* Background ambient blue glow */}
-      <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-200/40 rounded-full blur-2xl pointer-events-none" />
-      <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-sky-200/40 rounded-full blur-2xl pointer-events-none" />
-
       <div className="relative z-10">
         <div className="flex items-center gap-2 mb-2">
           <span className="bg-blue-100 text-[#002D80] text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-blue-300 flex items-center gap-1.5">
@@ -81,8 +76,9 @@ export const AgeFinderQuiz: React.FC = () => {
         {/* Input mode selector */}
         <div className="flex items-center gap-3 mb-6">
           <button
+            type="button"
             onClick={() => setInputMode('slider')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors duration-100 cursor-pointer ${
               inputMode === 'slider'
                 ? 'bg-[#0B43A1] text-white shadow-md'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -91,8 +87,9 @@ export const AgeFinderQuiz: React.FC = () => {
             Use Age Slider
           </button>
           <button
+            type="button"
             onClick={() => setInputMode('dob')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors duration-100 cursor-pointer ${
               inputMode === 'dob'
                 ? 'bg-[#0B43A1] text-white shadow-md'
                 : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
@@ -118,6 +115,7 @@ export const AgeFinderQuiz: React.FC = () => {
               step="1"
               value={ageMonths}
               onChange={handleSliderChange}
+              aria-label="Child age in months"
               className="w-full h-3 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-[#0B43A1]"
             />
             <div className="flex justify-between text-[11px] font-semibold text-slate-500 mt-2">
@@ -144,70 +142,63 @@ export const AgeFinderQuiz: React.FC = () => {
           </div>
         )}
 
-        {/* Result Card */}
-        <AnimatePresence mode="wait">
-          {recommendedProgram && (
-            <motion.div
-              key={recommendedProgram.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              className="bg-white rounded-2xl p-6 border-2 border-[#0B43A1] shadow-lg relative"
-            >
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#002D80] text-white flex items-center justify-center shadow-md">
-                    <IconComponent className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold text-[#0B43A1] uppercase tracking-wider">
-                      Recommended Program
-                    </span>
-                    <h4 className="text-2xl font-black text-[#002D80] leading-none mt-0.5">
-                      {recommendedProgram.name}
-                    </h4>
-                  </div>
+        {/* Instant Result Card */}
+        {recommendedProgram && (
+          <div className="bg-white rounded-2xl p-6 border-2 border-[#0B43A1] shadow-lg relative">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-[#002D80] text-white flex items-center justify-center shadow-md">
+                  <IconComponent className="w-6 h-6" />
                 </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="bg-blue-100 text-[#002D80] text-xs font-extrabold px-3 py-1.5 rounded-full border border-blue-200">
-                    Age: {recommendedProgram.ageGroup}
+                <div>
+                  <span className="text-xs font-bold text-[#0B43A1] uppercase tracking-wider">
+                    Recommended Program
                   </span>
-                  <span className="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">
-                    {recommendedProgram.timing}
-                  </span>
+                  <h4 className="text-2xl font-black text-[#002D80] leading-none mt-0.5">
+                    {recommendedProgram.name}
+                  </h4>
                 </div>
               </div>
 
-              <p className="text-sm text-slate-600 mb-4 leading-relaxed">
-                {recommendedProgram.description}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
-                {recommendedProgram.keyOutcomes.slice(0, 4).map((outcome, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs font-medium text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                    <span>{outcome}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-                <span className="text-xs text-slate-500 font-medium">
-                  Teacher Ratio: <strong className="text-slate-800">{recommendedProgram.teacherRatio}</strong>
+              <div className="flex items-center gap-2">
+                <span className="bg-blue-100 text-[#002D80] text-xs font-extrabold px-3 py-1.5 rounded-full border border-blue-200">
+                  Age: {recommendedProgram.ageGroup}
                 </span>
-
-                <button
-                  onClick={openEnquiryDrawer}
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#002D80] hover:bg-[#0B43A1] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95"
-                >
-                  <span>Enquire for {recommendedProgram.name}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <span className="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-full">
+                  {recommendedProgram.timing}
+                </span>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+
+            <p className="text-sm text-slate-600 mb-4 leading-relaxed">
+              {recommendedProgram.description}
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
+              {recommendedProgram.keyOutcomes.slice(0, 4).map((outcome, idx) => (
+                <div key={idx} className="flex items-center gap-2 text-xs font-medium text-slate-700">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span>{outcome}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+              <span className="text-xs text-slate-500 font-medium">
+                Teacher Ratio: <strong className="text-slate-800">{recommendedProgram.teacherRatio}</strong>
+              </span>
+
+              <button
+                type="button"
+                onClick={openEnquiryDrawer}
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#002D80] hover:bg-[#0B43A1] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-100 hover:scale-105 active:scale-95 cursor-pointer"
+              >
+                <span>Enquire for {recommendedProgram.name}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

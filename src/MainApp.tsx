@@ -1,53 +1,75 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { BookVisitModal } from './components/BookVisitModal';
 import { EnquiryDrawer } from './components/EnquiryDrawer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-
 import { HomePage } from './pages/HomePage';
+import { RouteSEO } from './utils/seo';
+import { routeLoaders, prefetchAllRoutes } from './utils/routePrefetch';
 
-// Lazy load secondary routes for instant initial page bundle loading
-const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
-const ProgramsPage = lazy(() => import('./pages/ProgramsPage').then(m => ({ default: m.ProgramsPage })));
-const AdmissionsPage = lazy(() => import('./pages/AdmissionsPage').then(m => ({ default: m.AdmissionsPage })));
-const CampusPage = lazy(() => import('./pages/CampusPage').then(m => ({ default: m.CampusPage })));
-const GalleryPage = lazy(() => import('./pages/GalleryPage').then(m => ({ default: m.GalleryPage })));
-const FeedbacksPage = lazy(() => import('./pages/FeedbacksPage').then(m => ({ default: m.FeedbacksPage })));
-const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
+const AboutPage = lazy(routeLoaders.about);
+const ProgramsPage = lazy(routeLoaders.programs);
+const AdmissionsPage = lazy(routeLoaders.admissions);
+const CampusPage = lazy(routeLoaders.campus);
+const GalleryPage = lazy(routeLoaders.gallery);
+const FeedbacksPage = lazy(routeLoaders.feedbacks);
+const ContactPage = lazy(routeLoaders.contact);
 
 const PageLoadingFallback = () => (
-  <div className="py-20 flex flex-col items-center justify-center space-y-3">
-    <div className="w-10 h-10 border-4 border-blue-200 border-t-blue-700 rounded-full animate-spin" />
-    <p className="text-xs font-bold text-slate-500">Loading EuroKids...</p>
+  <div className="py-16 flex flex-col items-center justify-center space-y-2">
+    <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-700 rounded-full animate-spin" />
+    <p className="text-xs font-bold text-slate-500">Loading...</p>
   </div>
 );
 
 export const MainApp: React.FC = () => {
   const location = useLocation();
 
-  const getActiveTabFromPath = () => {
-    const path = location.pathname.substring(1);
+  const getActiveTabFromPath = (pathname: string) => {
+    const path = pathname.substring(1).replace(/\/+$/, '');
     return path || 'home';
   };
 
-  const [activeTab, setActiveTab] = useState<string>(getActiveTabFromPath());
+  const [activeTab, setActiveTab] = useState<string>(() => getActiveTabFromPath(location.pathname));
+
+  // Keep activeTab synced on navigation and scroll to top immediately
+  useEffect(() => {
+    setActiveTab(getActiveTabFromPath(location.pathname));
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [location.pathname]);
+
+  // Prefetch secondary route chunks during browser idle time so clicks open immediately
+  useEffect(() => {
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+    if (typeof ric === 'function') {
+      const id = ric(() => prefetchAllRoutes(), { timeout: 1500 });
+      return () => {
+        const cic = (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+        if (typeof cic === 'function') cic(id);
+      };
+    }
+    const timer = window.setTimeout(() => prefetchAllRoutes(), 900);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col justify-between relative bg-slate-50 selection:bg-blue-200">
-      {/* Background EuroKids Blue Ambient Glow */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-30">
-        <div className="absolute top-20 left-10 w-48 h-48 bg-blue-300 rounded-full blur-3xl animate-float-slow" />
-        <div className="absolute top-96 right-16 w-56 h-56 bg-sky-200 rounded-full blur-3xl animate-float-delayed" />
-        <div className="absolute bottom-40 left-1/3 w-64 h-64 bg-blue-100 rounded-full blur-3xl animate-pulse-slow" />
-      </div>
+      <RouteSEO />
+
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none z-0 opacity-40"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 12% 18%, rgba(147, 197, 253, 0.35) 0%, transparent 32%), radial-gradient(circle at 88% 45%, rgba(186, 230, 253, 0.35) 0%, transparent 35%), radial-gradient(circle at 38% 85%, rgba(219, 234, 254, 0.4) 0%, transparent 35%)'
+        }}
+      />
 
       <div className="relative z-10 flex-1 flex flex-col">
-        {/* Responsive Navbar */}
         <Header activeTab={activeTab} setActiveTab={setActiveTab} />
 
-        {/* Page Content */}
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           <Suspense fallback={<PageLoadingFallback />}>
             <Routes>
@@ -63,11 +85,9 @@ export const MainApp: React.FC = () => {
           </Suspense>
         </main>
 
-        {/* Preschool Footer */}
         <Footer />
       </div>
 
-      {/* Global Modals & Drawers */}
       <BookVisitModal />
       <EnquiryDrawer />
       <FloatingWhatsApp />

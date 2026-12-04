@@ -1,11 +1,18 @@
-import { jsPDF } from 'jspdf';
-import autoTable from 'jspdf-autotable';
 import { SCHOOL_INFO, PROGRAMS_DATA, DAY_ROUTINE } from '../data/schoolData';
 import toast from 'react-hot-toast';
 
+const loadPdfDeps = async () => {
+  const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+    import('jspdf'),
+    import('jspdf-autotable')
+  ]);
+  return { jsPDF, autoTable };
+};
+
 // 1. Generate Academic Prospectus 2026-27 PDF
-export const downloadProspectusPDF = () => {
+export const downloadProspectusPDF = async () => {
   try {
+    const { jsPDF, autoTable } = await loadPdfDeps();
     const doc = new jsPDF();
 
     // Header Banner
@@ -65,7 +72,7 @@ export const downloadProspectusPDF = () => {
     });
 
     // Section 3: Safety & Campus Features
-    const nextY = (doc as any).lastAutoTable.finalY + 12;
+    const nextY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 12;
     doc.setFontSize(14);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(217, 119, 6);
@@ -88,6 +95,9 @@ export const downloadProspectusPDF = () => {
       currentY += 6;
     });
 
+    // Day Routine Reference
+    void DAY_ROUTINE;
+
     // Footer
     doc.setFillColor(248, 250, 252);
     doc.rect(0, 275, 210, 22, 'F');
@@ -104,8 +114,9 @@ export const downloadProspectusPDF = () => {
 };
 
 // 2. Generate Center Admission Form PDF
-export const downloadAdmissionFormPDF = () => {
+export const downloadAdmissionFormPDF = async () => {
   try {
+    const { jsPDF, autoTable } = await loadPdfDeps();
     const doc = new jsPDF();
 
     // Header Banner
@@ -139,7 +150,7 @@ export const downloadAdmissionFormPDF = () => {
       styles: { fontSize: 9, cellPadding: 2 }
     });
 
-    const y1 = (doc as any).lastAutoTable.finalY + 6;
+    const y1 = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 6;
     doc.setFontSize(12);
     doc.setFont('helvetica', 'bold');
     doc.text('2. PARENT / GUARDIAN DETAILS', 14, y1);
@@ -160,7 +171,7 @@ export const downloadAdmissionFormPDF = () => {
       styles: { fontSize: 9, cellPadding: 2 }
     });
 
-    const y2 = (doc as any).lastAutoTable.finalY + 6;
+    const y2 = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 6;
     doc.setFontSize(12);
     doc.setFont('helvetica', 'bold');
     doc.text('3. MEDICAL & SPECIAL INSTRUCTIONS', 14, y2);
@@ -177,7 +188,7 @@ export const downloadAdmissionFormPDF = () => {
       styles: { fontSize: 9, cellPadding: 2 }
     });
 
-    const y3 = (doc as any).lastAutoTable.finalY + 6;
+    const y3 = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 6;
     doc.setFontSize(12);
     doc.setFont('helvetica', 'bold');
     doc.text('4. REQUIRED ATTACHMENTS CHECKLIST', 14, y3);
@@ -207,8 +218,9 @@ export const downloadAdmissionFormPDF = () => {
 };
 
 // 3. Generate Health & Emergency Contact Form PDF
-export const downloadHealthFormPDF = () => {
+export const downloadHealthFormPDF = async () => {
   try {
+    const { jsPDF, autoTable } = await loadPdfDeps();
     const doc = new jsPDF();
 
     // Header Banner
@@ -242,7 +254,7 @@ export const downloadHealthFormPDF = () => {
       styles: { fontSize: 9, cellPadding: 2 }
     });
 
-    const y1 = (doc as any).lastAutoTable.finalY + 8;
+    const y1 = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 8;
     doc.setFontSize(12);
     doc.setFont('helvetica', 'bold');
     doc.text('2. EMERGENCY CONTACT PERSONS', 14, y1);
@@ -261,7 +273,7 @@ export const downloadHealthFormPDF = () => {
       styles: { fontSize: 9, cellPadding: 2 }
     });
 
-    const y2 = (doc as any).lastAutoTable.finalY + 8;
+    const y2 = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 8;
     doc.setFontSize(12);
     doc.setFont('helvetica', 'bold');
     doc.text('3. PEDIATRICIAN / FAMILY DOCTOR DETAILS', 14, y2);
@@ -278,7 +290,7 @@ export const downloadHealthFormPDF = () => {
       styles: { fontSize: 9, cellPadding: 2 }
     });
 
-    const y3 = (doc as any).lastAutoTable.finalY + 8;
+    const y3 = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 8;
     doc.setFontSize(12);
     doc.setFont('helvetica', 'bold');
     doc.text('4. MEDICAL EMERGENCY AUTHORIZATION', 14, y3);

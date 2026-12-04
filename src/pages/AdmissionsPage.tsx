@@ -1,22 +1,17 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   ClipboardList,
-  Download,
   HelpCircle,
   ChevronDown,
   CheckCircle2,
   Calendar,
   Sparkles,
-  ArrowRight,
   FileText,
-  CreditCard,
-  ShieldCheck
+  Download
 } from 'lucide-react';
 import { DOWNLOADS_LIST, ADMISSION_FAQS } from '../data/schoolData';
 import { useData } from '../contexts/DataContext';
 import { downloadProspectusPDF, downloadAdmissionFormPDF, downloadHealthFormPDF } from '../utils/pdfGenerator';
-import toast from 'react-hot-toast';
 
 export const AdmissionsPage: React.FC = () => {
   const { openEnquiryDrawer, openBookVisit } = useData();
@@ -51,13 +46,13 @@ export const AdmissionsPage: React.FC = () => {
 
   const handleDownloadItem = (id: string, title: string) => {
     if (id === 'd1' || title.toLowerCase().includes('prospectus')) {
-      downloadProspectusPDF();
+      void downloadProspectusPDF();
     } else if (id === 'd2' || title.toLowerCase().includes('application') || title.toLowerCase().includes('admission')) {
-      downloadAdmissionFormPDF();
+      void downloadAdmissionFormPDF();
     } else if (id === 'd3' || title.toLowerCase().includes('health') || title.toLowerCase().includes('emergency')) {
-      downloadHealthFormPDF();
+      void downloadHealthFormPDF();
     } else {
-      downloadProspectusPDF();
+      void downloadProspectusPDF();
     }
   };
 
@@ -78,16 +73,18 @@ export const AdmissionsPage: React.FC = () => {
 
           <div className="flex flex-wrap gap-3 pt-2">
             <button
+              type="button"
               onClick={openEnquiryDrawer}
-              className="px-6 py-3 rounded-xl bg-slate-900 text-white font-extrabold text-xs shadow-lg hover:scale-105 transition-all flex items-center gap-2"
+              className="px-6 py-3 rounded-xl bg-slate-900 text-white font-extrabold text-xs shadow-lg hover:scale-105 transition-transform duration-100 flex items-center gap-2 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-amber-400" />
               <span>Fill Admission Enquiry Form</span>
             </button>
 
             <button
+              type="button"
               onClick={openBookVisit}
-              className="px-6 py-3 rounded-xl bg-white text-slate-900 font-extrabold text-xs border border-amber-300 shadow-md hover:scale-105 transition-all flex items-center gap-2"
+              className="px-6 py-3 rounded-xl bg-white text-slate-900 font-extrabold text-xs border border-amber-300 shadow-md hover:scale-105 transition-transform duration-100 flex items-center gap-2 cursor-pointer"
             >
               <Calendar className="w-4 h-4 text-emerald-600" />
               <span>Book Walkthrough Visit</span>
@@ -126,6 +123,38 @@ export const AdmissionsPage: React.FC = () => {
         </div>
       </section>
 
+      {/* DOWNLOADABLE FORMS & PROSPECTUS */}
+      <section className="space-y-6">
+        <div className="text-center max-w-xl mx-auto space-y-2">
+          <span className="bg-sky-100 text-sky-900 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-sky-200">
+            Download Center
+          </span>
+          <h2 className="text-3xl font-black text-slate-900 tracking-tight">Prospectus & Forms (PDF)</h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {DOWNLOADS_LIST.map((item) => (
+            <div key={item.id} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-md flex flex-col justify-between gap-4">
+              <div>
+                <span className="text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">
+                  {item.category}
+                </span>
+                <h3 className="text-base font-extrabold text-slate-900 mt-3">{item.title}</h3>
+                <p className="text-xs text-slate-500 mt-1">{item.date} • {item.fileSize}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleDownloadItem(item.id, item.title)}
+                className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors duration-100 cursor-pointer"
+              >
+                <Download className="w-4 h-4 text-amber-400" />
+                <span>Download PDF</span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* FAQS ACCORDION */}
       <section className="space-y-6">
         <div className="text-center max-w-xl mx-auto space-y-2">
@@ -145,32 +174,26 @@ export const AdmissionsPage: React.FC = () => {
                 className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs"
               >
                 <button
+                  type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm hover:bg-slate-50 transition-colors"
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm hover:bg-slate-50 transition-colors duration-100 cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
                     <HelpCircle className="w-4 h-4 text-amber-500 shrink-0" />
                     <span>{faq.question}</span>
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-slate-400 transition-transform ${
+                    className={`w-4 h-4 text-slate-400 transition-transform duration-150 ${
                       isOpen ? 'rotate-180 text-amber-500' : ''
                     }`}
                   />
                 </button>
 
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      className="px-5 pb-5 pt-0 text-xs text-slate-600 leading-relaxed border-t border-slate-100"
-                    >
-                      {faq.answer}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {isOpen && (
+                  <div className="px-5 pb-5 pt-2 text-xs text-slate-600 leading-relaxed border-t border-slate-100">
+                    {faq.answer}
+                  </div>
+                )}
               </div>
             );
           })}

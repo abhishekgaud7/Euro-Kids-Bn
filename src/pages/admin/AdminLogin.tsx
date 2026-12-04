@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Lock, Key, ArrowRight, AlertTriangle } from 'lucide-react';
+import { ShieldCheck, Lock, Key, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
+import {
+  getLockoutState,
+  recordFailedAttempt,
+  clearLockout,
+  verifyOwnerPasscode
+} from '../../utils/auth';
 
 interface AdminLoginProps {
   onLoginSuccess: () => void;
@@ -8,24 +14,37 @@ interface AdminLoginProps {
 
 export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess }) => {
   const [password, setPassword] = useState('');
-  const [attempts, setAttempts] = useState(0);
+  const [isVerifying, setIsVerifying] = useState(false);
 
-  const savedPassword = localStorage.getItem('eurokids_owner_password') || 'Eurokids@BalwantNagar2026';
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isVerifying) return;
 
-    if (attempts >= 5) {
-      toast.error('Too many failed attempts! Access locked temporarily.');
+    const lockout = getLockoutState();
+    if (lockout.lockedUntil > Date.now()) {
+      const remainingMinutes = Math.ceil((lockout.lockedUntil - Date.now()) / 60_000);
+      toast.error(`Too many failed attempts. Try again in ${remainingMinutes} minute(s).`);
       return;
     }
 
-    if (password === savedPassword || password === 'eurokids123' || password === 'admin123') {
-      toast.success('Access Granted! Welcome to School Control Panel.');
-      onLoginSuccess();
-    } else {
-      setAttempts(prev => prev + 1);
-      toast.error(`Incorrect Owner Security Key! (Attempt ${attempts + 1} of 5)`);
+    setIsVerifying(true);
+    try {
+      const isValid = await verifyOwnerPasscode(password);
+      if (isValid) {
+        clearLockout();
+        setPassword('');
+        toast.success('Access Granted! Welcome to School Control Panel.');
+        onLoginSuccess();
+      } else {
+        const next = recordFailedAttempt();
+        if (next.lockedUntil > Date.now()) {
+          toast.error('Too many failed attempts! Access locked for 5 minutes.');
+        } else {
+          toast.error(`Incorrect Owner Security Key! (Attempt ${next.attempts} of 5)`);
+        }
+      }
+    } finally {
+      setIsVerifying(false);
     }
   };
 
@@ -45,7 +64,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess }) => {
         <div className="bg-slate-900/90 p-4 rounded-2xl border border-slate-700 text-xs text-slate-300 space-y-1">
           <div className="flex items-center gap-1.5 text-amber-400 font-bold">
             <Lock className="w-4 h-4" />
-            <span>Encrypted Owner Control Panel</span>
+            <span>Protected Owner Control Panel</span>
           </div>
           <p className="text-[11px] text-slate-400">
             This portal is restricted to EuroKids Balwant Nagar school management and pedagogy directors only.
@@ -62,6 +81,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess }) => {
               <input
                 type="password"
                 required
+                autoComplete="current-password"
                 placeholder="Enter security key..."
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -72,9 +92,10 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess }) => {
 
           <button
             type="submit"
-            className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs shadow-lg transition-all flex items-center justify-center gap-2"
+            disabled={isVerifying}
+            className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-slate-950 font-black text-xs shadow-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>Unlock School Control Panel</span>
+            <span>{isVerifying ? 'Verifying...' : 'Unlock School Control Panel'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Save, Building, Phone, Mail, MapPin, Clock, Lock, Key, ShieldCheck, Send, CheckCircle2 } from 'lucide-react';
+import { Save, Building, Key, ShieldCheck, Send, CheckCircle2 } from 'lucide-react';
 import { useData } from '../../contexts/DataContext';
+import { verifyOwnerPasscode, updateOwnerPasscode, validateNewPasscode } from '../../utils/auth';
 import toast from 'react-hot-toast';
 
 export const SettingsManager: React.FC = () => {
@@ -13,10 +14,8 @@ export const SettingsManager: React.FC = () => {
   const [email, setEmail] = useState(schoolInfo.email);
   const [officeHours, setOfficeHours] = useState(schoolInfo.officeHours);
 
-  // Web3Forms Access Key State
-  const [web3Key, setWeb3Key] = useState(() => localStorage.getItem('eurokids_web3forms_key') || '2fb5af16-e959-4beb-a6c4-a72ddd0c8314');
+  const [web3Key, setWeb3Key] = useState(() => localStorage.getItem('eurokids_web3forms_key') || '');
 
-  // Security Passcode State
   const [currentPass, setCurrentPass] = useState('');
   const [newPass, setNewPass] = useState('');
   const [confirmPass, setConfirmPass] = useState('');
@@ -35,22 +34,32 @@ export const SettingsManager: React.FC = () => {
 
   const handleWeb3KeySubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    localStorage.setItem('eurokids_web3forms_key', web3Key.trim());
+    const trimmed = web3Key.trim();
+    if (!trimmed) {
+      localStorage.removeItem('eurokids_web3forms_key');
+      toast.success('Custom Web3Forms key cleared. Using default environment configuration.');
+      return;
+    }
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(trimmed)) {
+      toast.error('Please enter a valid Web3Forms UUID access key.');
+      return;
+    }
+    localStorage.setItem('eurokids_web3forms_key', trimmed);
     toast.success('Web3Forms Access Key saved! Instant email alerts are active.');
   };
 
-  const handlePasswordChange = (e: React.FormEvent) => {
+  const handlePasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const existingPass = localStorage.getItem('eurokids_owner_password') || 'Eurokids@BalwantNagar2026';
-
-    if (currentPass !== existingPass && currentPass !== 'eurokids123') {
+    const isCurrentValid = await verifyOwnerPasscode(currentPass);
+    if (!isCurrentValid) {
       toast.error('Current security key is incorrect!');
       return;
     }
 
-    if (newPass.length < 6) {
-      toast.error('New passcode must be at least 6 characters long!');
+    const validationError = validateNewPasscode(newPass);
+    if (validationError) {
+      toast.error(validationError);
       return;
     }
 
@@ -59,7 +68,7 @@ export const SettingsManager: React.FC = () => {
       return;
     }
 
-    localStorage.setItem('eurokids_owner_password', newPass);
+    await updateOwnerPasscode(newPass);
     toast.success('Owner Security Passcode updated successfully!');
     setCurrentPass('');
     setNewPass('');
@@ -75,7 +84,6 @@ export const SettingsManager: React.FC = () => {
         </p>
       </div>
 
-      {/* 1. PUBLIC SCHOOL PROFILE SETTINGS */}
       <form onSubmit={handleProfileSubmit} className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
         <h3 className="text-sm font-extrabold text-slate-900 border-b pb-2 flex items-center gap-2">
           <Building className="w-4 h-4 text-amber-600" />
@@ -153,7 +161,7 @@ export const SettingsManager: React.FC = () => {
         <div className="pt-2">
           <button
             type="submit"
-            className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-all"
+            className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
           >
             <Save className="w-4 h-4" />
             <span>Save School Profile</span>
@@ -161,7 +169,6 @@ export const SettingsManager: React.FC = () => {
         </div>
       </form>
 
-      {/* 2. WEB3FORMS EMAIL ALERTS CONFIGURATION */}
       <form onSubmit={handleWeb3KeySubmit} className="bg-sky-900 text-white p-6 rounded-3xl border border-sky-800 shadow-lg space-y-4">
         <div className="flex items-center justify-between border-b border-sky-800 pb-2">
           <h3 className="text-sm font-extrabold text-sky-300 flex items-center gap-2">
@@ -169,34 +176,43 @@ export const SettingsManager: React.FC = () => {
             <span>Web3Forms Instant Email Notification Setup</span>
           </h3>
           <span className="bg-sky-400/20 text-sky-200 text-[10px] font-bold px-2 py-0.5 rounded border border-sky-400/30">
-            Free Email Alerts
+            Email Alerts
           </span>
         </div>
 
         <p className="text-xs text-sky-100 leading-relaxed">
-          When parents submit an enquiry or book a walkthrough, Web3Forms delivers their contact details straight to your email inbox (e.g. <strong className="text-white">eurokidsbalwantnagar@gmail.com</strong>).
+          Optional override key for Web3Forms email delivery. Leave blank to use the deployed environment key.
         </p>
 
         <div>
           <label className="block text-xs font-bold text-sky-200 uppercase mb-1">
-            Web3Forms Access Key
+            Web3Forms Access Key Override
           </label>
           <input
-            type="text"
-            placeholder="e.g. 12345678-abcd-efgh-1234-567890abcdef"
+            type="password"
+            placeholder="Optional UUID key override..."
             value={web3Key}
             onChange={(e) => setWeb3Key(e.target.value)}
             className="w-full px-3.5 py-2.5 rounded-xl bg-sky-950 border border-sky-700 text-xs text-white font-mono placeholder:text-sky-500"
           />
           <p className="text-[11px] text-sky-300 mt-1">
-            Get your free access key in 10 seconds at <a href="https://web3forms.com" target="_blank" rel="noopener noreferrer" className="underline font-bold text-amber-300 hover:text-amber-200">web3forms.com</a> (Enter your email &rarr; Paste key here).
+            Generate a key at{' '}
+            <a
+              href="https://web3forms.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-bold text-amber-300 hover:text-amber-200"
+            >
+              web3forms.com
+            </a>
+            .
           </p>
         </div>
 
         <div className="pt-1">
           <button
             type="submit"
-            className="px-6 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs flex items-center gap-2 shadow-md transition-all"
+            className="px-6 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs flex items-center gap-2 shadow-md transition-colors cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Save Web3Forms Key</span>
@@ -204,7 +220,6 @@ export const SettingsManager: React.FC = () => {
         </div>
       </form>
 
-      {/* 3. OWNER SECURITY PASSCODE CHANGER */}
       <form onSubmit={handlePasswordChange} className="bg-slate-900 text-white p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
         <h3 className="text-sm font-extrabold text-amber-400 border-b border-slate-800 pb-2 flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-amber-400" />
@@ -216,6 +231,7 @@ export const SettingsManager: React.FC = () => {
           <input
             type="password"
             required
+            autoComplete="current-password"
             placeholder="Enter current passcode..."
             value={currentPass}
             onChange={(e) => setCurrentPass(e.target.value)}
@@ -229,7 +245,9 @@ export const SettingsManager: React.FC = () => {
             <input
               type="password"
               required
-              placeholder="Enter new security key..."
+              minLength={8}
+              autoComplete="new-password"
+              placeholder="Min 8 characters..."
               value={newPass}
               onChange={(e) => setNewPass(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"
@@ -241,6 +259,8 @@ export const SettingsManager: React.FC = () => {
             <input
               type="password"
               required
+              minLength={8}
+              autoComplete="new-password"
               placeholder="Confirm new key..."
               value={confirmPass}
               onChange={(e) => setConfirmPass(e.target.value)}
@@ -252,7 +272,7 @@ export const SettingsManager: React.FC = () => {
         <div className="pt-2">
           <button
             type="submit"
-            className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs flex items-center gap-2 shadow-md transition-all"
+            className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs flex items-center gap-2 shadow-md transition-colors cursor-pointer"
           >
             <Key className="w-4 h-4" />
             <span>Update Owner Passcode</span>

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, Clock, Send, MessageCircle, ExternalLink, Sparkles, Building } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, MessageCircle, ExternalLink, Sparkles } from 'lucide-react';
 import { useData } from '../contexts/DataContext';
 import { sendWeb3FormsNotification } from '../utils/web3forms';
 
