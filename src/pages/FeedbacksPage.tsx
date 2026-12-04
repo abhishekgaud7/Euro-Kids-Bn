@@ -35,12 +35,12 @@ export const FeedbacksPage: React.FC = () => {
   return (
     <div className="space-y-16 py-6 md:py-10">
       {/* HERO BANNER */}
-      <section className="bg-gradient-to-r from-emerald-300 via-amber-300 to-rose-300 rounded-3xl p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl">
+      <section className="bg-gradient-to-r from-emerald-300 via-amber-300 to-rose-300 rounded-3xl p-5 sm:p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl">
         <div className="max-w-3xl space-y-4">
           <span className="bg-white/90 text-emerald-900 text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider border border-emerald-200">
             Parent Community Wall
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
             Loved & Trusted by Families Across Gwalior
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
@@ -50,7 +50,7 @@ export const FeedbacksPage: React.FC = () => {
       </section>
 
       {/* TESTIMONIALS WALL */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {testimonials.map((item) => (
           <div
             key={item.id}
@@ -99,7 +99,7 @@ export const FeedbacksPage: React.FC = () => {
           onClick={() => setSelectedSlip(null)}
         >
           <div
-            className="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl relative space-y-4 max-h-[90vh] flex flex-col"
+            className="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl relative space-y-4 max-h-[90dvh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">

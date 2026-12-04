@@ -123,60 +123,59 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
 
   return (
     <header className="sticky top-0 z-50 w-full shadow-sm bg-white">
-      {/* Top Bar - Quick Contact */}
-      <div className="bg-slate-900 text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-          <div className="flex items-center gap-4 flex-wrap">
-            <a href={`tel:${schoolInfo.phone}`} className="flex items-center gap-1.5 hover:text-amber-400 transition-colors duration-100">
-              <Phone className="w-3.5 h-3.5 text-amber-400" />
+      <div className="bg-slate-900 text-slate-200 text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+            <a
+              href={`tel:${schoolInfo.phone}`}
+              className="flex items-center gap-1.5 hover:text-amber-400 transition-colors duration-100 whitespace-nowrap shrink-0"
+            >
+              <Phone className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>{schoolInfo.phone}</span>
             </a>
-            <span className="hidden sm:inline text-slate-700">|</span>
-            <a href={`mailto:${schoolInfo.email}`} className="hidden md:flex items-center gap-1.5 hover:text-amber-400 transition-colors duration-100">
-              <Mail className="w-3.5 h-3.5 text-amber-400" />
+            <span className="hidden md:inline text-slate-700">|</span>
+            <a
+              href={`mailto:${schoolInfo.email}`}
+              className="hidden md:flex items-center gap-1.5 hover:text-amber-400 transition-colors duration-100 truncate"
+            >
+              <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>{schoolInfo.email}</span>
             </a>
-            <span className="hidden md:inline text-slate-700">|</span>
-            <span className="flex items-center gap-1.5 text-slate-300">
-              <Clock className="w-3.5 h-3.5 text-amber-400" />
-              <span>{schoolInfo.officeHours}</span>
+            <span className="hidden sm:inline text-slate-700">|</span>
+            <span className="hidden sm:flex items-center gap-1.5 text-slate-300 truncate">
+              <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span className="truncate">{schoolInfo.officeHours}</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-3 ml-auto">
-            <a
-              href={schoolInfo.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:flex items-center gap-1 bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 px-2.5 py-1 rounded-full text-[11px] font-medium border border-amber-500/30 transition-colors duration-100"
-            >
-              <MapPin className="w-3 h-3 text-amber-400" />
-              <span>Thatipur, Gwalior</span>
-            </a>
-          </div>
+          <a
+            href={schoolInfo.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-medium border border-amber-500/30 transition-colors duration-100 whitespace-nowrap shrink-0"
+          >
+            <MapPin className="w-3 h-3 text-amber-400 shrink-0" />
+            <span>Thatipur, Gwalior</span>
+          </a>
         </div>
       </div>
 
-      {/* Main Navbar */}
-      <div className="glass-panel border-b border-blue-100/80 shadow-sm px-4 py-1.5 sm:py-2">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          {/* Official EuroKids Balwant Nagar Mascot Logo */}
+      <div className="glass-panel border-b border-blue-100/80 shadow-sm px-3 sm:px-4 py-1.5 sm:py-2">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           <Link
             to="/"
             onClick={() => handleNavClick('home')}
-            className="flex items-center select-none group"
+            className="flex items-center select-none group shrink-0"
             title="EuroKids Pre-School Balwant Nagar, Gwalior"
           >
             <img
               src="/images/eurokids-logo.png"
               alt="EuroKids Pre-School Balwant Nagar, Gwalior"
-              className="h-11 sm:h-13 md:h-14 w-auto object-contain transition-transform duration-150 group-hover:scale-105"
+              className="h-9 min-[380px]:h-10 sm:h-12 xl:h-14 w-auto object-contain transition-transform duration-150 group-hover:scale-105"
             />
           </Link>
 
-          {/* Clean Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-2">
-            {/* PROGRAMS (INSTANT HOVER MENU) */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             <div
               className="relative"
               onMouseEnter={() => {
@@ -189,7 +188,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/programs"
                 onFocus={() => prefetchRoute('programs')}
                 onClick={() => handleNavClick('programs')}
-                className={`flex items-center gap-1 px-4 py-2.5 rounded-2xl text-sm font-extrabold transition-colors duration-100 ${
+                className={`flex items-center gap-1 px-2.5 xl:px-4 py-2 xl:py-2.5 rounded-2xl text-xs xl:text-sm font-extrabold whitespace-nowrap transition-colors duration-100 ${
                   activeTab === 'programs' || location.pathname === '/programs'
                     ? 'bg-blue-100 text-blue-950 shadow-xs'
                     : 'text-slate-700 hover:text-blue-700 hover:bg-blue-50/80'
@@ -252,7 +251,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               </div>
             </div>
 
-            {/* ABOUT US (INSTANT HOVER MENU) */}
             <div
               className="relative"
               onMouseEnter={() => {
@@ -265,7 +263,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/about"
                 onFocus={() => prefetchRoute('about')}
                 onClick={() => handleNavClick('about')}
-                className={`flex items-center gap-1 px-4 py-2.5 rounded-2xl text-sm font-extrabold transition-colors duration-100 ${
+                className={`flex items-center gap-1 px-2.5 xl:px-4 py-2 xl:py-2.5 rounded-2xl text-xs xl:text-sm font-extrabold whitespace-nowrap transition-colors duration-100 ${
                   activeTab === 'about' || location.pathname === '/about'
                     ? 'bg-amber-100 text-amber-900 shadow-xs'
                     : 'text-slate-700 hover:text-amber-600 hover:bg-amber-50/80'
@@ -321,7 +319,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               </div>
             </div>
 
-            {/* CAMPUS (INSTANT HOVER MENU) */}
             <div
               className="relative"
               onMouseEnter={() => {
@@ -334,7 +331,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/campus"
                 onFocus={() => prefetchRoute('campus')}
                 onClick={() => handleNavClick('campus')}
-                className={`flex items-center gap-1 px-4 py-2.5 rounded-2xl text-sm font-extrabold transition-colors duration-100 ${
+                className={`flex items-center gap-1 px-2.5 xl:px-4 py-2 xl:py-2.5 rounded-2xl text-xs xl:text-sm font-extrabold whitespace-nowrap transition-colors duration-100 ${
                   activeTab === 'campus' || location.pathname === '/campus'
                     ? 'bg-amber-100 text-amber-900 shadow-xs'
                     : 'text-slate-700 hover:text-amber-600 hover:bg-amber-50/80'
@@ -390,123 +387,123 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               </div>
             </div>
 
-            {/* PHOTO GALLERY DIRECT LINK */}
             <Link
               to="/gallery"
               onMouseEnter={() => prefetchRoute('gallery')}
               onFocus={() => prefetchRoute('gallery')}
               onClick={() => handleNavClick('gallery')}
-              className={`flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-sm font-extrabold transition-colors duration-100 ${
+              className={`flex items-center gap-1.5 px-2.5 xl:px-4 py-2 xl:py-2.5 rounded-2xl text-xs xl:text-sm font-extrabold whitespace-nowrap transition-colors duration-100 ${
                 activeTab === 'gallery' || location.pathname === '/gallery'
                   ? 'bg-amber-100 text-amber-900 shadow-xs'
                   : 'text-slate-700 hover:text-amber-600 hover:bg-amber-50/80'
               }`}
             >
-              <ImageIcon className="w-4 h-4 text-amber-600" />
+              <ImageIcon className="w-4 h-4 text-amber-600 shrink-0" />
               <span>Photo Gallery</span>
             </Link>
           </nav>
 
-          {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={openBookVisit}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs font-extrabold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 transition-[background-color,transform] duration-100 hover:scale-105 active:scale-95 shadow-xs cursor-pointer"
+              className="hidden sm:flex items-center gap-1.5 px-3 xl:px-4 py-2 xl:py-2.5 rounded-2xl text-xs font-extrabold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 transition-[background-color,transform] duration-100 hover:scale-105 active:scale-95 shadow-xs whitespace-nowrap cursor-pointer"
             >
-              <Calendar className="w-4 h-4 text-amber-600" />
+              <Calendar className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-amber-600 shrink-0" />
               <span>Book Visit</span>
             </button>
 
             <button
               type="button"
               onClick={openEnquiryDrawer}
-              className="flex items-center gap-1.5 px-5 py-2.5 rounded-2xl text-xs font-black text-white bg-gradient-to-r from-amber-500 via-amber-600 to-rose-500 hover:from-amber-600 hover:to-rose-600 shadow-md hover:shadow-lg transition-[transform,box-shadow] duration-100 hover:scale-105 active:scale-95 cursor-pointer"
+              className="hidden min-[380px]:flex items-center gap-1.5 px-3 sm:px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-2xl text-[11px] sm:text-xs font-black text-white bg-gradient-to-r from-amber-500 via-amber-600 to-rose-500 hover:from-amber-600 hover:to-rose-600 shadow-md hover:shadow-lg transition-[transform,box-shadow] duration-100 hover:scale-105 active:scale-95 whitespace-nowrap cursor-pointer"
             >
-              <Sparkles className="w-4 h-4" />
-              <span>Admissions Open</span>
+              <Sparkles className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
+              <span className="sm:hidden">Enquire</span>
+              <span className="hidden sm:inline">Admissions Open</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors duration-100 cursor-pointer"
+              aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
+            >
+              {isMobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <MenuIcon className="w-5 h-5 sm:w-6 sm:h-6" />}
             </button>
           </div>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors duration-100"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
-          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu (Instant open/close) */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-amber-100 shadow-xl">
-          <div className="p-4 space-y-2">
-            <Link
-              to="/"
-              onClick={() => handleNavClick('home')}
-              className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
-            >
-              Home
-            </Link>
-            <Link
-              to="/programs"
-              onTouchStart={() => prefetchRoute('programs')}
-              onClick={() => handleNavClick('programs')}
-              className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
-            >
-              Programs
-            </Link>
-            <Link
-              to="/about"
-              onTouchStart={() => prefetchRoute('about')}
-              onClick={() => handleNavClick('about')}
-              className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
-            >
-              About Us
-            </Link>
-            <Link
-              to="/admissions"
-              onTouchStart={() => prefetchRoute('admissions')}
-              onClick={() => handleNavClick('admissions')}
-              className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
-            >
-              Admissions & Downloads
-            </Link>
-            <Link
-              to="/campus"
-              onTouchStart={() => prefetchRoute('campus')}
-              onClick={() => handleNavClick('campus')}
-              className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
-            >
-              Campus & Safety
-            </Link>
-            <Link
-              to="/gallery"
-              onTouchStart={() => prefetchRoute('gallery')}
-              onClick={() => handleNavClick('gallery')}
-              className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
-            >
-              Photo Gallery
-            </Link>
-            <Link
-              to="/feedbacks"
-              onTouchStart={() => prefetchRoute('feedbacks')}
-              onClick={() => handleNavClick('feedbacks')}
-              className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
-            >
-              Parent Reviews
-            </Link>
-            <Link
-              to="/contact"
-              onTouchStart={() => prefetchRoute('contact')}
-              onClick={() => handleNavClick('contact')}
-              className="block px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
-            >
-              Contact Us
-            </Link>
+        <div className="lg:hidden bg-white border-b border-amber-100 shadow-xl max-h-[calc(100dvh-100px)] overflow-y-auto">
+          <div className="p-4 space-y-1.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+              <Link
+                to="/"
+                onClick={() => handleNavClick('home')}
+                className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
+              >
+                Home
+              </Link>
+              <Link
+                to="/programs"
+                onTouchStart={() => prefetchRoute('programs')}
+                onClick={() => handleNavClick('programs')}
+                className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
+              >
+                Programs
+              </Link>
+              <Link
+                to="/about"
+                onTouchStart={() => prefetchRoute('about')}
+                onClick={() => handleNavClick('about')}
+                className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
+              >
+                About Us
+              </Link>
+              <Link
+                to="/admissions"
+                onTouchStart={() => prefetchRoute('admissions')}
+                onClick={() => handleNavClick('admissions')}
+                className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
+              >
+                Admissions & Downloads
+              </Link>
+              <Link
+                to="/campus"
+                onTouchStart={() => prefetchRoute('campus')}
+                onClick={() => handleNavClick('campus')}
+                className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
+              >
+                Campus & Safety
+              </Link>
+              <Link
+                to="/gallery"
+                onTouchStart={() => prefetchRoute('gallery')}
+                onClick={() => handleNavClick('gallery')}
+                className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
+              >
+                Photo Gallery
+              </Link>
+              <Link
+                to="/feedbacks"
+                onTouchStart={() => prefetchRoute('feedbacks')}
+                onClick={() => handleNavClick('feedbacks')}
+                className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
+              >
+                Parent Reviews
+              </Link>
+              <Link
+                to="/contact"
+                onTouchStart={() => prefetchRoute('contact')}
+                onClick={() => handleNavClick('contact')}
+                className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
+              >
+                Contact Us
+              </Link>
+            </div>
 
             <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
               <button
@@ -515,7 +512,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                   setIsMobileMenuOpen(false);
                   openBookVisit();
                 }}
-                className="w-full py-2.5 rounded-xl text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 rounded-xl text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Calendar className="w-4 h-4 text-amber-600" />
                 <span>Book Visit</span>
@@ -527,7 +524,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                   setIsMobileMenuOpen(false);
                   openEnquiryDrawer();
                 }}
-                className="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-amber-500 flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 rounded-xl text-xs font-bold text-white bg-amber-500 flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Enquire Now</span>

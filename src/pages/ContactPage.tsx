@@ -46,12 +46,12 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="space-y-12 py-6 md:py-10">
       {/* HERO BANNER */}
-      <section className="bg-gradient-to-r from-amber-400 via-rose-300 to-sky-300 rounded-3xl p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl">
+      <section className="bg-gradient-to-r from-amber-400 via-rose-300 to-sky-300 rounded-3xl p-5 sm:p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl">
         <div className="max-w-3xl space-y-4">
           <span className="bg-white/90 text-amber-900 text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider border border-amber-200">
             Reach Out To Us
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
             We'd Love to Welcome You to Campus
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
@@ -142,9 +142,7 @@ export const ContactPage: React.FC = () => {
             <iframe
               title="EuroKids Preschool in Balwant Nagar, Gwalior"
               src="https://maps.google.com/maps?q=EuroKids+Preschool+in+Balwant+Nagar%2C+Gandhi+Rd%2C+Thatipur%2C+Gwalior%2C+Madhya+Pradesh+474011&t=&z=16&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="240"
-              style={{ border: 0, borderRadius: '1.25rem' }}
+              className="w-full h-56 sm:h-64 border-0 rounded-2xl"
               allowFullScreen={false}
               loading="lazy"
             />

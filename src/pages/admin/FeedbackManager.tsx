@@ -564,7 +564,7 @@ export const FeedbackManager: React.FC = () => {
           onClick={() => setPreviewSlip(null)}
         >
           <div
-            className="bg-white rounded-3xl max-w-lg w-full p-5 shadow-2xl relative space-y-4 max-h-[90vh] flex flex-col"
+            className="bg-white rounded-3xl max-w-lg w-full p-5 shadow-2xl relative space-y-4 max-h-[90dvh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">

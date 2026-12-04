@@ -19,39 +19,39 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
 
   return (
     <div className="space-y-10 py-4 md:py-6">
-      <section className="relative rounded-3xl bg-gradient-to-br from-[#002D80] via-[#0B43A1] to-blue-900 p-6 sm:p-8 lg:p-10 overflow-hidden shadow-2xl border-4 border-white text-white">
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 bg-amber-400 text-slate-950 px-4 py-1.5 rounded-full text-xs font-black shadow-md">
-              <Sparkles className="w-4 h-4 text-slate-950" />
+      <section className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#002D80] via-[#0B43A1] to-blue-900 p-4 sm:p-8 lg:p-10 overflow-hidden shadow-2xl border-2 sm:border-4 border-white text-white">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-amber-400 text-slate-950 px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-black shadow-md">
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-950 shrink-0" />
               <span>Admissions Open 2026-27 • Balwant Nagar, Gwalior</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.15]">
+            <h1 className="text-2xl min-[400px]:text-3xl sm:text-4xl lg:text-[2.6rem] xl:text-5xl font-black text-white tracking-tight leading-[1.15]">
               A Happy Place Where <span className="text-amber-300 underline decoration-sky-400">Children Feel at Home</span> While They Learn.
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-100 font-medium leading-relaxed max-w-2xl">
+            <p className="text-xs sm:text-base text-slate-100 font-medium leading-relaxed max-w-2xl">
               EuroKids Balwant Nagar, Thatipur, Gwalior provides a gentle, joyful transition into early learning with CCTV safety, nature play, and the Heureka thinking curriculum.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={openEnquiryDrawer}
-                className="px-7 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow-xl hover:shadow-2xl transition-[background-color,transform] duration-100 hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow-xl hover:shadow-2xl transition-[background-color,transform] duration-100 hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-4 h-4 shrink-0" />
                 <span>Apply for Admissions</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
               <button
                 type="button"
                 onClick={openBookVisit}
-                className="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-[#002D80] font-extrabold text-sm border-2 border-white shadow-md hover:shadow-lg transition-[background-color,transform] duration-100 hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto justify-center px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-[#002D80] font-extrabold text-sm border-2 border-white shadow-md hover:shadow-lg transition-[background-color,transform] duration-100 hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
               >
-                <Calendar className="w-4 h-4 text-[#0B43A1]" />
+                <Calendar className="w-4 h-4 text-[#0B43A1] shrink-0" />
                 <span>Book Walkthrough</span>
               </button>
             </div>
@@ -67,7 +67,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
             </div>
 
             {/* Safety & Quality Bulletins */}
-            <div className="pt-2 flex flex-wrap items-center gap-2 text-xs font-bold text-slate-100">
+            <div className="pt-2 flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold text-slate-100">
               <div className="flex items-center gap-1.5 bg-white/12 px-2.5 py-1 rounded-full border border-white/20">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>100% CCTV & Police Verified Staff</span>
@@ -118,7 +118,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {PROGRAMS_DATA.map((prog) => (
             <div
               key={prog.id}
@@ -202,7 +202,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 relative z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 relative z-10">
           {HEUREKA_CURRICULUM.map((q) => (
             <Link
               key={q.id}
@@ -286,7 +286,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
           onClick={() => setSelectedSlip(null)}
         >
           <div
-            className="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl relative space-y-4 max-h-[90vh] flex flex-col"
+            className="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-6 shadow-2xl relative space-y-4 max-h-[90dvh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">

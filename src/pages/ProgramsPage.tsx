@@ -9,12 +9,12 @@ export const ProgramsPage: React.FC = () => {
   return (
     <div className="space-y-16 py-6 md:py-10">
       {/* HERO BANNER */}
-      <section className="bg-gradient-to-r from-amber-400 via-rose-300 to-sky-300 rounded-3xl p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl">
+      <section className="bg-gradient-to-r from-amber-400 via-rose-300 to-sky-300 rounded-3xl p-5 sm:p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl">
         <div className="max-w-3xl space-y-4">
           <span className="bg-white/90 text-amber-900 text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider border border-amber-200">
             Curriculum & Programs
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
             Comprehensive Preschool Programs (1.8 to 6 Years)
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
@@ -31,7 +31,7 @@ export const ProgramsPage: React.FC = () => {
           return (
             <div
               key={prog.id}
-              className="bg-white rounded-3xl p-6 md:p-10 border border-slate-200 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="bg-white rounded-3xl p-5 sm:p-6 md:p-10 border border-slate-200 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
             >
               <div className={`lg:col-span-6 space-y-5 ${isEven ? '' : 'lg:order-2'}`}>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -106,7 +106,7 @@ export const ProgramsPage: React.FC = () => {
               </div>
 
               <div className={`lg:col-span-6 ${isEven ? '' : 'lg:order-1'}`}>
-                <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-100 h-80 lg:h-96 bg-slate-100">
+                <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-100 h-56 sm:h-72 lg:h-96 bg-slate-100">
                   <img
                     src={prog.image}
                     alt={prog.name}

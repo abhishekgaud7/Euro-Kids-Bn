@@ -53,12 +53,12 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="space-y-16 py-6 md:py-10">
       {/* HEADER HERO */}
-      <section className="bg-gradient-to-r from-amber-400 via-amber-300 to-rose-300 rounded-3xl p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl relative overflow-hidden">
+      <section className="bg-gradient-to-r from-amber-400 via-amber-300 to-rose-300 rounded-3xl p-5 sm:p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl relative overflow-hidden">
         <div className="max-w-3xl space-y-4 relative z-10">
           <span className="bg-white/90 text-amber-900 text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider border border-amber-200">
             About EuroKids Balwant Nagar
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
             Nurturing Curiosity, Confidence & Emotional Security
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
@@ -178,7 +178,7 @@ export const AboutPage: React.FC = () => {
           onClick={() => setShowBrochureModal(false)}
         >
           <div
-            className="bg-white rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl relative space-y-4 max-h-[92vh] flex flex-col"
+            className="bg-white rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl relative space-y-4 max-h-[92dvh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
@@ -256,7 +256,7 @@ export const AboutPage: React.FC = () => {
                 alt={FACULTY_MEMBERS[0].name}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-80 object-cover"
+                className="w-full h-64 sm:h-80 object-cover"
               />
             </div>
           </div>
@@ -273,7 +273,7 @@ export const AboutPage: React.FC = () => {
               "{FACULTY_MEMBERS[0].bio}"
             </p>
 
-            <div className="pt-2 border-t border-slate-700 flex items-center gap-4 text-xs text-slate-400">
+            <div className="pt-2 border-t border-slate-700 flex flex-wrap items-center gap-2 sm:gap-4 text-xs text-slate-400">
               <span>Experience: <strong className="text-white">{FACULTY_MEMBERS[0].experience}</strong></span>
               <span>•</span>
               <span>Specialty: <strong className="text-white">{FACULTY_MEMBERS[0].specialty}</strong></span>

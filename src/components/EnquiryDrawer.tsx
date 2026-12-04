@@ -100,7 +100,7 @@ export const EnquiryDrawer: React.FC = () => {
       onClick={handleClose}
     >
       <div
-        className="bg-white w-full max-w-lg h-full shadow-2xl p-6 overflow-y-auto flex flex-col justify-between border-l border-amber-100"
+        className="bg-white w-full sm:max-w-lg h-[100dvh] shadow-2xl p-4 sm:p-6 overflow-y-auto flex flex-col justify-between border-l border-amber-100"
         onClick={(e) => e.stopPropagation()}
       >
         <div>

@@ -93,11 +93,11 @@ export const BookVisitModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65"
       onClick={handleClose}
     >
       <div
-        className="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl relative overflow-hidden border border-amber-100 max-h-[90vh] overflow-y-auto"
+        className="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 md:p-8 shadow-2xl relative overflow-hidden border border-amber-100 max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <button

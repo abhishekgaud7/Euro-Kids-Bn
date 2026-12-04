@@ -12,8 +12,8 @@ export const Footer: React.FC = () => {
       {/* Decorative Top Wave Pattern */}
       <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-400 via-rose-400 to-sky-400" />
 
-      <div className="max-w-7xl mx-auto px-4 pt-8 pb-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-6">
+      <div className="max-w-7xl mx-auto px-4 pt-8 pb-20 md:pb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-6">
           {/* Column 1: School Identity */}
           <div className="space-y-3">
             <Link to="/" className="inline-block p-2 rounded-xl bg-white shadow-md hover:opacity-95 transition-opacity" title="EuroKids Balwant Nagar">
@@ -111,7 +111,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Key Points Trust Strip */}
-        <div className="py-2.5 px-3 sm:px-4 rounded-xl bg-slate-800/80 border border-slate-700/60 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-slate-300 mb-6">
+        <div className="py-2.5 px-3 sm:px-4 rounded-xl bg-slate-800/80 border border-slate-700/60 grid grid-cols-1 min-[420px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:justify-between gap-2.5 sm:gap-3 text-xs font-semibold text-slate-300 mb-6">
           <div className="inline-flex items-center gap-1.5 text-emerald-400">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
             <span>CCTV & Police Verified Staff</span>

@@ -17,12 +17,12 @@ export const GalleryPage: React.FC = () => {
   return (
     <div className="space-y-12 py-6 md:py-10">
       {/* HERO BANNER */}
-      <section className="bg-gradient-to-r from-rose-400 via-amber-300 to-emerald-300 rounded-3xl p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl">
+      <section className="bg-gradient-to-r from-rose-400 via-amber-300 to-emerald-300 rounded-3xl p-5 sm:p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl">
         <div className="max-w-3xl space-y-4">
           <span className="bg-white/90 text-rose-900 text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider border border-rose-200">
             Life at EuroKids
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
             Moments of Joy, Discovery & Creativity
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
@@ -98,7 +98,7 @@ export const GalleryPage: React.FC = () => {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="rounded-2xl overflow-hidden max-h-[70vh] mb-4 bg-slate-900">
+            <div className="rounded-2xl overflow-hidden max-h-[68dvh] mb-4 bg-slate-900">
               <img
                 src={lightboxImage.image}
                 alt={lightboxImage.title}

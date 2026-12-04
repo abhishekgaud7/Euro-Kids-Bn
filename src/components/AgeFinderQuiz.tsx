@@ -57,7 +57,7 @@ export const AgeFinderQuiz: React.FC = () => {
   const IconComponent = recommendedProgram ? getProgramIcon(recommendedProgram.id) : Sparkles;
 
   return (
-    <div className="bg-gradient-to-br from-blue-50 via-white to-sky-50 rounded-3xl p-6 md:p-8 border-2 border-blue-200 shadow-xl relative overflow-hidden">
+    <div className="bg-gradient-to-br from-blue-50 via-white to-sky-50 rounded-3xl p-4 sm:p-6 md:p-8 border-2 border-blue-200 shadow-xl relative overflow-hidden">
       <div className="relative z-10">
         <div className="flex items-center gap-2 mb-2">
           <span className="bg-blue-100 text-[#002D80] text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider border border-blue-300 flex items-center gap-1.5">
@@ -66,7 +66,7 @@ export const AgeFinderQuiz: React.FC = () => {
           </span>
         </div>
 
-        <h3 className="text-2xl md:text-3xl font-extrabold text-[#002D80] tracking-tight mb-2">
+        <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#002D80] tracking-tight mb-2">
           Find the Right EuroKids Program for Your Child
         </h3>
         <p className="text-sm text-slate-600 mb-6">
@@ -101,10 +101,10 @@ export const AgeFinderQuiz: React.FC = () => {
 
         {/* Slider Input Controls */}
         {inputMode === 'slider' ? (
-          <div className="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm mb-6">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-bold text-slate-800">Child's Current Age:</span>
-              <span className="text-lg font-extrabold text-[#002D80] bg-blue-100 px-3 py-1 rounded-xl">
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-blue-100 shadow-sm mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span className="text-xs sm:text-sm font-bold text-slate-800">Child's Current Age:</span>
+              <span className="text-sm sm:text-lg font-extrabold text-[#002D80] bg-blue-100 px-3 py-1 rounded-xl">
                 {years} Years ({ageMonths} Months)
               </span>
             </div>
@@ -118,11 +118,11 @@ export const AgeFinderQuiz: React.FC = () => {
               aria-label="Child age in months"
               className="w-full h-3 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-[#0B43A1]"
             />
-            <div className="flex justify-between text-[11px] font-semibold text-slate-500 mt-2">
-              <span>1.8 Yrs (Playgroup)</span>
-              <span>3 Yrs (Nursery)</span>
-              <span>4-5 Yrs (EuroJunior)</span>
-              <span>5-6 Yrs (EuroSenior)</span>
+            <div className="flex justify-between text-[10px] sm:text-[11px] font-semibold text-slate-500 mt-2 gap-1">
+              <span>1.8y<span className="hidden sm:inline"> (Playgroup)</span></span>
+              <span>3y<span className="hidden sm:inline"> (Nursery)</span></span>
+              <span>4-5y<span className="hidden sm:inline"> (EuroJunior)</span></span>
+              <span>5-6y<span className="hidden sm:inline"> (EuroSenior)</span></span>
             </div>
           </div>
         ) : (
@@ -160,7 +160,7 @@ export const AgeFinderQuiz: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="bg-blue-100 text-[#002D80] text-xs font-extrabold px-3 py-1.5 rounded-full border border-blue-200">
                   Age: {recommendedProgram.ageGroup}
                 </span>

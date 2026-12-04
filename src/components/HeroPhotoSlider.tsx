@@ -113,7 +113,7 @@ export const HeroPhotoSlider: React.FC = () => {
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* High-Resolution Side-by-Side Fixed Proportional Slider */}
-      <div className="relative h-[300px] sm:h-[360px] lg:h-[400px] w-full overflow-hidden bg-slate-950">
+      <div className="relative h-[230px] min-[400px]:h-[270px] sm:h-[360px] lg:h-[380px] xl:h-[420px] w-full overflow-hidden bg-slate-950">
         <img
           key={currentSlide.id}
           src={currentSlide.image}
@@ -124,10 +124,9 @@ export const HeroPhotoSlider: React.FC = () => {
           className="w-full h-full object-cover object-center transition-opacity duration-150"
         />
 
-        {/* Top Badges Overlay */}
-        <div className="absolute top-3.5 left-3.5 z-20 flex items-center gap-2">
-          <span className="bg-amber-400 text-slate-950 text-[11px] font-black px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5 uppercase tracking-wider">
-            <Camera className="w-3.5 h-3.5 text-slate-950" />
+        <div className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-20 flex items-center gap-2">
+          <span className="bg-amber-400 text-slate-950 text-[10px] sm:text-[11px] font-black px-2.5 sm:px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5 uppercase tracking-wider">
+            <Camera className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-950" />
             <span>EuroKids Campus</span>
           </span>
           <span className="bg-slate-900/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-full hidden sm:inline-block border border-white/20">
@@ -135,8 +134,7 @@ export const HeroPhotoSlider: React.FC = () => {
           </span>
         </div>
 
-        {/* Counter Top Right */}
-        <div className="absolute top-3.5 right-3.5 z-20 bg-slate-900/85 text-white text-xs font-black px-3 py-1 rounded-full border border-white/20 shadow-md">
+        <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-20 bg-slate-900/85 text-white text-[11px] sm:text-xs font-black px-2.5 sm:px-3 py-1 rounded-full border border-white/20 shadow-md">
           {currentIndex + 1} / {PHOTO_SLIDES.length}
         </div>
 

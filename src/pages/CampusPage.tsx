@@ -6,12 +6,12 @@ export const CampusPage: React.FC = () => {
   return (
     <div className="space-y-16 py-6 md:py-10">
       {/* HERO BANNER */}
-      <section className="bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-300 rounded-3xl p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl">
+      <section className="bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-300 rounded-3xl p-5 sm:p-8 md:p-12 text-slate-900 border-4 border-white shadow-xl">
         <div className="max-w-3xl space-y-4">
           <span className="bg-white/90 text-sky-900 text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider border border-sky-200">
             Campus Infrastructure
           </span>
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
             Designed for Child Safety & Experiential Learning
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
@@ -29,7 +29,7 @@ export const CampusPage: React.FC = () => {
           <h2 className="text-3xl font-black text-slate-900 tracking-tight">Explore Our Campus Features</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {FACILITIES.map((facility, idx) => (
             <div
               key={facility.id}
