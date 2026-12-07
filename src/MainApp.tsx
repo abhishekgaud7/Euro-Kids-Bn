@@ -1,10 +1,11 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { BookVisitModal } from './components/BookVisitModal';
 import { EnquiryDrawer } from './components/EnquiryDrawer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { HomePage } from './pages/HomePage';
 import { RouteSEO } from './utils/seo';
 import { routeLoaders, prefetchAllRoutes } from './utils/routePrefetch';
@@ -71,18 +72,21 @@ export const MainApp: React.FC = () => {
         <Header activeTab={activeTab} setActiveTab={setActiveTab} />
 
         <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8">
-          <Suspense fallback={<PageLoadingFallback />}>
-            <Routes>
-              <Route path="/" element={<HomePage onNavigateTab={setActiveTab} />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/programs" element={<ProgramsPage />} />
-              <Route path="/admissions" element={<AdmissionsPage />} />
-              <Route path="/campus" element={<CampusPage />} />
-              <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/feedbacks" element={<FeedbacksPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-            </Routes>
-          </Suspense>
+          <ErrorBoundary>
+            <Suspense fallback={<PageLoadingFallback />}>
+              <Routes>
+                <Route path="/" element={<HomePage onNavigateTab={setActiveTab} />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/programs" element={<ProgramsPage />} />
+                <Route path="/admissions" element={<AdmissionsPage />} />
+                <Route path="/campus" element={<CampusPage />} />
+                <Route path="/gallery" element={<GalleryPage />} />
+                <Route path="/feedbacks" element={<FeedbacksPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
         </main>
 
         <Footer />

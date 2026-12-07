@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { DataProvider } from './contexts/DataContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { MainApp } from './MainApp';
 
 const AdminPortal = lazy(() =>
@@ -17,19 +18,21 @@ const AdminFallback = () => (
 export const App: React.FC = () => {
   return (
     <DataProvider>
-      <Toaster position="top-right" toastOptions={{ duration: 3500 }} />
-      <Routes>
-        <Route
-          path="/eurokids-owner-gate/*"
-          element={
-            <Suspense fallback={<AdminFallback />}>
-              <AdminPortal />
-            </Suspense>
-          }
-        />
-        <Route path="/admin/*" element={<Navigate to="/" replace />} />
-        <Route path="/*" element={<MainApp />} />
-      </Routes>
+      <ErrorBoundary>
+        <Toaster position="top-right" toastOptions={{ duration: 3500 }} />
+        <Routes>
+          <Route
+            path="/eurokids-owner-gate/*"
+            element={
+              <Suspense fallback={<AdminFallback />}>
+                <AdminPortal />
+              </Suspense>
+            }
+          />
+          <Route path="/admin/*" element={<Navigate to="/" replace />} />
+          <Route path="/*" element={<MainApp />} />
+        </Routes>
+      </ErrorBoundary>
     </DataProvider>
   );
 };
