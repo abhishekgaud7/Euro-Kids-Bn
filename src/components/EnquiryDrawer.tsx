@@ -311,6 +311,7 @@ export const EnquiryDrawer: React.FC = () => {
 
               <button
                 type="submit"
+                aria-label="Submit admission enquiry form"
                 className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-600 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-black text-sm flex items-center justify-center gap-2 shadow-xl transition-colors duration-100 active:scale-[0.98] cursor-pointer"
               >
                 <Send className="w-4 h-4" />
@@ -345,6 +346,7 @@ export const EnquiryDrawer: React.FC = () => {
                   href={whatsappDirectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Connect on WhatsApp with EuroKids Gwalior"
                   className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-md transition-colors duration-100"
                 >
                   <MessageCircle className="w-4 h-4" />
@@ -353,6 +355,7 @@ export const EnquiryDrawer: React.FC = () => {
 
                 <button
                   type="button"
+                  aria-label="Close admission enquiry drawer"
                   onClick={handleClose}
                   className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer"
                 >

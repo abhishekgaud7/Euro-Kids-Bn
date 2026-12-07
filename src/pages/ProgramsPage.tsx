@@ -96,6 +96,7 @@ export const ProgramsPage: React.FC = () => {
 
                   <button
                     type="button"
+                    aria-label={`Enquire for ${prog.name} program`}
                     onClick={openEnquiryDrawer}
                     className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center gap-2 shadow-md transition-[background-color,transform] duration-100 hover:scale-105 cursor-pointer"
                   >
@@ -109,7 +110,7 @@ export const ProgramsPage: React.FC = () => {
                 <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-100 h-56 sm:h-72 lg:h-96 bg-slate-100">
                   <img
                     src={prog.image}
-                    alt={prog.name}
+                    alt={`EuroKids Preschool Gwalior ${prog.name} (${prog.ageGroup}) classroom learning activity`}
                     loading={idx === 0 ? 'eager' : 'lazy'}
                     decoding="async"
                     className="w-full h-full object-cover"
@@ -130,6 +131,7 @@ export const ProgramsPage: React.FC = () => {
         <div className="pt-2 flex justify-center gap-4">
           <button
             type="button"
+            aria-label="Book a campus tour at EuroKids Preschool Gwalior"
             onClick={openBookVisit}
             className="px-6 py-3 rounded-xl bg-amber-400 text-slate-900 font-extrabold text-xs hover:bg-amber-300 transition-colors duration-100 shadow-lg cursor-pointer"
           >

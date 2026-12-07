@@ -73,6 +73,7 @@ export const FeedbacksPage: React.FC = () => {
               {item.feedbackImage && (
                 <button
                   type="button"
+                  aria-label={`View verified parent feedback slip from ${item.parentName}`}
                   onClick={() => setSelectedSlip({ title: `${item.parentName} (${item.childNameAndGrade})`, image: item.feedbackImage! })}
                   className="mb-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold hover:bg-emerald-100 transition-colors duration-100 cursor-pointer"
                 >
@@ -109,6 +110,7 @@ export const FeedbacksPage: React.FC = () => {
               </div>
               <button
                 type="button"
+                aria-label="Close feedback slip preview"
                 onClick={() => setSelectedSlip(null)}
                 className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer"
               >
@@ -118,7 +120,7 @@ export const FeedbacksPage: React.FC = () => {
             <div className="overflow-auto rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-center p-2">
               <img
                 src={selectedSlip.image}
-                alt={selectedSlip.title}
+                alt={`EuroKids Preschool Gwalior parent feedback slip — ${selectedSlip.title}`}
                 decoding="async"
                 className="max-h-[65vh] w-auto object-contain rounded-xl shadow-inner"
               />
@@ -203,6 +205,7 @@ export const FeedbacksPage: React.FC = () => {
 
           <button
             type="submit"
+            aria-label="Submit parent review"
             className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md transition-colors duration-100 flex items-center justify-center gap-2 cursor-pointer"
           >
             <Send className="w-4 h-4" />

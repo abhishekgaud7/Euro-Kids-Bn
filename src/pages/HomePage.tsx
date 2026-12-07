@@ -38,6 +38,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <button
                 type="button"
+                aria-label="Apply for EuroKids Preschool Gwalior admissions"
                 onClick={openEnquiryDrawer}
                 className="w-full sm:w-auto justify-center px-6 sm:px-7 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow-xl hover:shadow-2xl transition-[background-color,transform] duration-100 hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
               >
@@ -48,6 +49,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
 
               <button
                 type="button"
+                aria-label="Book a preschool campus walkthrough"
                 onClick={openBookVisit}
                 className="w-full sm:w-auto justify-center px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-[#002D80] font-extrabold text-sm border-2 border-white shadow-md hover:shadow-lg transition-[background-color,transform] duration-100 hover:scale-105 active:scale-95 flex items-center gap-2 cursor-pointer"
               >
@@ -90,7 +92,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
               </div>
               <div className="flex items-center gap-1.5 bg-white/12 px-2.5 py-1 rounded-full border border-white/20">
                 <CheckCircle2 className="w-3.5 h-3.5 text-purple-300 shrink-0" />
-                <span>Heureka Pedagogy (Harvard Zero Project)</span>
+                <span>Heureka Curriculum (Harvard Zero Project)</span>
               </div>
             </div>
           </div>
@@ -128,7 +130,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
                 <div className="relative rounded-2xl overflow-hidden mb-4 h-48 bg-slate-100">
                   <img
                     src={prog.image}
-                    alt={prog.name}
+                    alt={`EuroKids Preschool Gwalior ${prog.name} (${prog.ageGroup}) safe classroom activity`}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
@@ -163,6 +165,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
                 <span className="text-[11px] text-slate-400 font-bold">{prog.timing}</span>
                 <Link
                   to="/programs"
+                  aria-label={`View ${prog.name} program details`}
                   onMouseEnter={() => prefetchRoute('programs')}
                   onClick={() => onNavigateTab('programs')}
                   className="text-xs font-extrabold text-[#0B43A1] hover:text-[#002D80] flex items-center gap-1"
@@ -185,7 +188,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
               <span>8th Edition EuroKids Curriculum</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-              HEUREKA - The Visible Thinking Pedagogy
+              HEUREKA - The Visible Thinking Curriculum
             </h2>
             <p className="text-xs sm:text-sm text-blue-200 mt-1 max-w-2xl">
               Developed on Harvard Zero Project principles, nurturing early holistic development across 5 essential life quotients.
@@ -193,6 +196,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
           </div>
           <Link
             to="/about"
+            aria-label="Explore all 5 Heureka curriculum quotients"
             onMouseEnter={() => prefetchRoute('about')}
             onClick={() => onNavigateTab('about')}
             className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs self-start md:self-auto transition-[background-color,transform] duration-100 shadow-md hover:scale-105 flex items-center gap-1.5 shrink-0"
@@ -207,6 +211,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
             <Link
               key={q.id}
               to="/about"
+              aria-label={`Learn about ${q.quotient} in Heureka curriculum`}
               onMouseEnter={() => prefetchRoute('about')}
               onClick={() => onNavigateTab('about')}
               className="bg-white/12 hover:bg-white/20 p-4 rounded-2xl border border-white/15 transition-[background-color,transform] duration-150 hover:-translate-y-1 group flex flex-col justify-between"
@@ -259,6 +264,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
                 {item.feedbackImage && (
                   <button
                     type="button"
+                    aria-label={`View verified parent feedback slip from ${item.parentName}`}
                     onClick={() => setSelectedSlip({ title: `${item.parentName} (${item.childNameAndGrade})`, image: item.feedbackImage! })}
                     className="mb-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold hover:bg-emerald-100 transition-colors duration-100 cursor-pointer"
                   >
@@ -296,6 +302,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
               </div>
               <button
                 type="button"
+                aria-label="Close feedback slip preview"
                 onClick={() => setSelectedSlip(null)}
                 className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer"
               >
@@ -305,7 +312,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
             <div className="overflow-auto rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-center p-2">
               <img
                 src={selectedSlip.image}
-                alt={selectedSlip.title}
+                alt={`EuroKids Preschool Gwalior verified parent feedback slip — ${selectedSlip.title}`}
                 decoding="async"
                 className="max-h-[65vh] w-auto object-contain rounded-xl shadow-inner"
               />

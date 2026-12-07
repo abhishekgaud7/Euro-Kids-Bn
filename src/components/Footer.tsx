@@ -16,10 +16,15 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-6">
           {/* Column 1: School Identity */}
           <div className="space-y-3">
-            <Link to="/" className="inline-block p-2 rounded-xl bg-white shadow-md hover:opacity-95 transition-opacity" title="EuroKids Balwant Nagar">
+            <Link
+              to="/"
+              aria-label="EuroKids Preschool Gwalior Home"
+              className="inline-block p-2 rounded-xl bg-white shadow-md hover:opacity-95 transition-opacity"
+              title="EuroKids Preschool Gwalior"
+            >
               <img
                 src="/images/eurokids-logo.jpg"
-                alt="EuroKids Pre-School Balwant Nagar, Gwalior"
+                alt="EuroKids Preschool Gwalior official logo"
                 loading="lazy"
                 decoding="async"
                 className="h-12 sm:h-14 w-auto object-contain"
@@ -32,28 +37,28 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="space-y-3">
+          <nav aria-label="Footer navigation" className="space-y-3">
             <h4 className="text-sm font-extrabold uppercase tracking-wider text-white">
               Quick Links
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link to="/about" onMouseEnter={() => prefetchRoute('about')} className="hover:text-amber-400 transition-colors duration-100">About Us</Link>
+                <Link to="/about" aria-label="About EuroKids Preschool Gwalior" onMouseEnter={() => prefetchRoute('about')} className="hover:text-amber-400 transition-colors duration-100">About Us</Link>
               </li>
               <li>
-                <Link to="/admissions" onMouseEnter={() => prefetchRoute('admissions')} className="hover:text-amber-400 transition-colors duration-100">Admission Process & Fees</Link>
+                <Link to="/admissions" aria-label="Admission Process and Fees" onMouseEnter={() => prefetchRoute('admissions')} className="hover:text-amber-400 transition-colors duration-100">Admission Process & Fees</Link>
               </li>
               <li>
-                <Link to="/gallery" onMouseEnter={() => prefetchRoute('gallery')} className="hover:text-amber-400 transition-colors duration-100">Photo Gallery</Link>
+                <Link to="/gallery" aria-label="Campus Photo Gallery" onMouseEnter={() => prefetchRoute('gallery')} className="hover:text-amber-400 transition-colors duration-100">Photo Gallery</Link>
               </li>
               <li>
-                <Link to="/feedbacks" onMouseEnter={() => prefetchRoute('feedbacks')} className="hover:text-amber-400 transition-colors duration-100">Parent Testimonials</Link>
+                <Link to="/feedbacks" aria-label="Parent Testimonials and Reviews" onMouseEnter={() => prefetchRoute('feedbacks')} className="hover:text-amber-400 transition-colors duration-100">Parent Testimonials</Link>
               </li>
               <li>
-                <Link to="/contact" onMouseEnter={() => prefetchRoute('contact')} className="hover:text-amber-400 transition-colors duration-100">Contact & Directions</Link>
+                <Link to="/contact" aria-label="Contact and Campus Directions" onMouseEnter={() => prefetchRoute('contact')} className="hover:text-amber-400 transition-colors duration-100">Contact & Directions</Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Column 3: Contact Details */}
           <div className="space-y-3">
@@ -67,13 +72,13 @@ export const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href={`tel:${schoolInfo.phone}`} className="hover:text-amber-400 transition-colors duration-100">
+                <a href={`tel:${schoolInfo.phone}`} aria-label={`Call ${schoolInfo.phone}`} className="hover:text-amber-400 transition-colors duration-100">
                   {schoolInfo.phone}
                 </a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href={`mailto:${schoolInfo.email}`} className="hover:text-amber-400 transition-colors duration-100">
+                <a href={`mailto:${schoolInfo.email}`} aria-label={`Email ${schoolInfo.email}`} className="hover:text-amber-400 transition-colors duration-100">
                   {schoolInfo.email}
                 </a>
               </div>
@@ -91,6 +96,7 @@ export const Footer: React.FC = () => {
                 href={schoolInfo.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Open EuroKids Gwalior campus location in Google Maps"
                 className="text-[11px] font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 transition-colors duration-100"
               >
                 <span>Full Map</span>
@@ -134,11 +140,11 @@ export const Footer: React.FC = () => {
         <div className="pt-4 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} EuroKids Balwant Nagar, Gwalior. All Rights Reserved.</p>
           <div className="flex items-center gap-4">
-            <button type="button" onClick={openEnquiryDrawer} className="hover:text-amber-400 transition-colors duration-100 cursor-pointer">
+            <button type="button" aria-label="Open admission enquiry form" onClick={openEnquiryDrawer} className="hover:text-amber-400 transition-colors duration-100 cursor-pointer">
               Admission Enquiry
             </button>
             <span>•</span>
-            <button type="button" onClick={openBookVisit} className="hover:text-amber-400 transition-colors duration-100 cursor-pointer">
+            <button type="button" aria-label="Book campus walkthrough" onClick={openBookVisit} className="hover:text-amber-400 transition-colors duration-100 cursor-pointer">
               Book Walkthrough
             </button>
           </div>

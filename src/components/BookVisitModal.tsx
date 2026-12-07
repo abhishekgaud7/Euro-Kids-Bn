@@ -233,6 +233,7 @@ export const BookVisitModal: React.FC = () => {
 
               <button
                 type="submit"
+                aria-label="Confirm campus tour appointment"
                 className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md transition-colors duration-100 active:scale-[0.98] mt-2 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
@@ -253,6 +254,7 @@ export const BookVisitModal: React.FC = () => {
             <div className="space-y-3">
               <button
                 type="button"
+                aria-label="Download official campus visit pass PDF"
                 onClick={downloadPass}
                 className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-colors duration-100 cursor-pointer"
               >
@@ -262,6 +264,7 @@ export const BookVisitModal: React.FC = () => {
 
               <button
                 type="button"
+                aria-label="Close visit booking modal"
                 onClick={handleClose}
                 className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer"
               >

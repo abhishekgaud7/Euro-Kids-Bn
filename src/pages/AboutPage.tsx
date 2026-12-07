@@ -85,6 +85,7 @@ export const AboutPage: React.FC = () => {
 
           <button
             type="button"
+            aria-label="View official Heureka curriculum brochure poster"
             onClick={() => setShowBrochureModal(true)}
             className="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition-[background-color,transform] duration-100 shadow-md hover:scale-105 flex items-center gap-2 shrink-0 cursor-pointer"
           >
@@ -97,6 +98,7 @@ export const AboutPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            aria-label="Show all 5 Heureka quotients"
             onClick={() => setActiveQuotientTab('all')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors duration-100 cursor-pointer ${
               activeQuotientTab === 'all'
@@ -110,6 +112,7 @@ export const AboutPage: React.FC = () => {
             <button
               key={q.id}
               type="button"
+              aria-label={`Filter by ${q.quotient}`}
               onClick={() => setActiveQuotientTab(q.id)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors duration-100 cursor-pointer ${
                 activeQuotientTab === q.id
@@ -184,10 +187,11 @@ export const AboutPage: React.FC = () => {
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div>
                 <h3 className="text-sm font-black text-slate-900">EuroKids Heureka 8th Edition Curriculum</h3>
-                <p className="text-[11px] text-blue-600 font-semibold">Official Visible Thinking Pedagogy Chart</p>
+                <p className="text-[11px] text-blue-600 font-semibold">Official Visible Thinking Curriculum Chart</p>
               </div>
               <button
                 type="button"
+                aria-label="Close curriculum brochure modal"
                 onClick={() => setShowBrochureModal(false)}
                 className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer font-bold"
               >
@@ -197,7 +201,7 @@ export const AboutPage: React.FC = () => {
             <div className="overflow-auto rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-center p-2">
               <img
                 src="/images/feedbacks/curriculum-heureka.jpeg"
-                alt="EuroKids Heureka Curriculum"
+                alt="EuroKids Preschool Gwalior Heureka 8th Edition Visible Thinking Curriculum chart"
                 decoding="async"
                 className="max-h-[72vh] w-auto object-contain rounded-xl shadow-inner"
               />
@@ -253,7 +257,7 @@ export const AboutPage: React.FC = () => {
             <div className="rounded-3xl overflow-hidden border-4 border-amber-400 shadow-xl">
               <img
                 src={FACULTY_MEMBERS[0].image}
-                alt={FACULTY_MEMBERS[0].name}
+                alt={`${FACULTY_MEMBERS[0].name} — ${FACULTY_MEMBERS[0].role} at EuroKids Preschool Gwalior`}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-64 sm:h-80 object-cover"

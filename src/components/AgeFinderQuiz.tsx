@@ -77,6 +77,7 @@ export const AgeFinderQuiz: React.FC = () => {
         <div className="flex items-center gap-3 mb-6">
           <button
             type="button"
+            aria-label="Select child age using slider"
             onClick={() => setInputMode('slider')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors duration-100 cursor-pointer ${
               inputMode === 'slider'
@@ -88,6 +89,7 @@ export const AgeFinderQuiz: React.FC = () => {
           </button>
           <button
             type="button"
+            aria-label="Select child age using date of birth"
             onClick={() => setInputMode('dob')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors duration-100 cursor-pointer ${
               inputMode === 'dob'
@@ -190,6 +192,7 @@ export const AgeFinderQuiz: React.FC = () => {
 
               <button
                 type="button"
+                aria-label={`Enquire for ${recommendedProgram.name}`}
                 onClick={openEnquiryDrawer}
                 className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#002D80] hover:bg-[#0B43A1] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-100 hover:scale-105 active:scale-95 cursor-pointer"
               >

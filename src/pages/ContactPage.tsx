@@ -85,7 +85,7 @@ export const ContactPage: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-extrabold text-slate-900">Phone & Mobile</h4>
-                  <a href={`tel:${schoolInfo.phone}`} className="text-sky-600 font-bold hover:underline">
+                  <a href={`tel:${schoolInfo.phone}`} aria-label={`Call EuroKids Preschool Gwalior at ${schoolInfo.phone}`} className="text-sky-600 font-bold hover:underline">
                     {schoolInfo.phone}
                   </a>
                 </div>
@@ -97,7 +97,7 @@ export const ContactPage: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-extrabold text-slate-900">Email Contact</h4>
-                  <a href={`mailto:${schoolInfo.email}`} className="text-rose-600 font-bold hover:underline">
+                  <a href={`mailto:${schoolInfo.email}`} aria-label={`Email EuroKids Preschool Gwalior at ${schoolInfo.email}`} className="text-rose-600 font-bold hover:underline">
                     {schoolInfo.email}
                   </a>
                 </div>
@@ -119,6 +119,7 @@ export const ContactPage: React.FC = () => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp with EuroKids Preschool Gwalior"
                 className="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -129,6 +130,7 @@ export const ContactPage: React.FC = () => {
                 href={schoolInfo.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Get campus directions on Google Maps"
                 className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs"
               >
                 <ExternalLink className="w-4 h-4 text-amber-400" />
@@ -232,6 +234,7 @@ export const ContactPage: React.FC = () => {
 
             <button
               type="submit"
+              aria-label="Submit contact enquiry message"
               className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
             >
               <Send className="w-4 h-4" />

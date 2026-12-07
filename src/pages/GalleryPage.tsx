@@ -37,6 +37,7 @@ export const GalleryPage: React.FC = () => {
           <button
             type="button"
             key={cat}
+            aria-label={`Filter gallery photos by ${cat}`}
             onClick={() => setSelectedCategory(cat)}
             className={`px-5 py-2.5 rounded-2xl text-xs font-bold transition-colors duration-100 cursor-pointer ${
               selectedCategory === cat
@@ -60,7 +61,7 @@ export const GalleryPage: React.FC = () => {
             <div className="relative h-64 overflow-hidden bg-slate-100">
               <img
                 src={item.image}
-                alt={item.title}
+                alt={`EuroKids Preschool Gwalior ${item.category.toLowerCase()} — ${item.title}`}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
@@ -101,7 +102,7 @@ export const GalleryPage: React.FC = () => {
             <div className="rounded-2xl overflow-hidden max-h-[68dvh] mb-4 bg-slate-900">
               <img
                 src={lightboxImage.image}
-                alt={lightboxImage.title}
+                alt={`EuroKids Preschool Gwalior — ${lightboxImage.title}`}
                 decoding="async"
                 className="w-full h-full object-contain"
               />

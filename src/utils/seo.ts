@@ -12,46 +12,46 @@ interface PageMeta {
 
 const ROUTE_META: Record<string, PageMeta> = {
   '/': {
-    title: 'EuroKids Gwalior | Best Preschool & Playschool in Balwant Nagar, Thatipur',
+    title: 'EuroKids Preschool Gwalior | PlayGroup, Nursery & Kindergarten',
     description:
-      'EuroKids Balwant Nagar, Thatipur, Gwalior — Admissions Open 2026-27 for Playgroup, Nursery, EuroJunior, EuroSenior & Day Care. CCTV safety, police verified staff, Heureka curriculum & green play garden.',
+      'Best preschool in Gwalior at Balwant Nagar (Thatipur) & Harishankar Puram. Safe 24/7 CCTV campus, Heureka curriculum & admissions open for PlayGroup to UKG.',
     keywords:
-      'EuroKids Gwalior, EuroKids Balwant Nagar, Preschool in Gwalior, Playschool Thatipur Gwalior, Best Nursery School Gwalior, Playgroup Balwant Nagar, EuroJunior EuroSenior Gwalior'
+      'EuroKids Preschool Gwalior, Best Preschool in Gwalior, Playschool Balwant Nagar Thatipur, Preschool Harishankar Puram Lashkar, PlayGroup Gwalior, Nursery School Gwalior, EuroJunior LKG, EuroSenior UKG, Heureka Curriculum'
   },
   '/programs': {
-    title: 'Preschool Programs (1.8–6 Yrs) | Playgroup, Nursery, EuroJunior & EuroSenior - EuroKids Gwalior',
+    title: 'Preschool Programs (2–6 Yrs) | PlayGroup, Nursery, LKG & UKG - EuroKids Gwalior',
     description:
-      'Explore age-structured early learning programs at EuroKids Balwant Nagar, Gwalior: Playgroup (1.8–3 yrs), Nursery (3–4 yrs), EuroJunior (4–5 yrs), and EuroSenior (5–6 yrs) with Heureka pedagogy.'
+      'Explore age-structured early learning programs at EuroKids Preschool Gwalior: PlayGroup (2–3 yrs), Nursery (3–4 yrs), EuroJunior/LKG (4–5 yrs), and EuroSenior/UKG (5–6 yrs) with Heureka curriculum.'
   },
   '/about': {
-    title: 'About Us & Heureka Curriculum | EuroKids Balwant Nagar, Gwalior',
+    title: 'About Us & Heureka Curriculum | EuroKids Preschool Gwalior',
     description:
-      'Discover the 8th Edition Heureka Visible Thinking curriculum, daily routine, and Director Mrs. Sadhna Shrivastava (30+ yrs experience) at EuroKids Balwant Nagar, Thatipur, Gwalior.'
+      'Discover the 8th Edition Heureka Visible Thinking curriculum, daily routine, and Director Mrs. Sadhna Shrivastava (30+ yrs experience) at EuroKids Preschool Gwalior.'
   },
   '/admissions': {
-    title: 'Admissions 2026-27 & Fee Enquiry | EuroKids Balwant Nagar, Gwalior',
+    title: 'Admissions 2026-27 & Fee Enquiry | EuroKids Preschool Gwalior',
     description:
-      'Apply for 2026-27 preschool admissions at EuroKids Balwant Nagar, Gwalior. View 4 easy admission steps, FAQs, and download the prospectus & admission form PDF.'
+      'Apply for 2026-27 preschool admissions at EuroKids Preschool Gwalior (Balwant Nagar & Harishankar Puram). View 4 easy steps, FAQs, and download forms.'
   },
   '/campus': {
-    title: 'Child-Safe Campus, CCTV & Play Area | EuroKids Balwant Nagar, Gwalior',
+    title: 'Child-Safe Campus, CCTV & Play Area | EuroKids Preschool Gwalior',
     description:
-      'Tour our TÜV-certified, 100% CCTV-monitored preschool campus in Thatipur, Gwalior with police-verified staff, AC classrooms, 24x7 power backup & soft-turf outdoor play garden.'
+      'Tour our TÜV-certified, 24/7 CCTV-monitored preschool campus in Gwalior with police-verified staff, AC classrooms, power backup & soft-turf play garden.'
   },
   '/gallery': {
-    title: 'Campus & Classroom Photo Gallery | EuroKids Balwant Nagar, Gwalior',
+    title: 'Campus & Classroom Photo Gallery | EuroKids Preschool Gwalior',
     description:
-      'See real classroom moments, Montessori activities, festive celebrations, and indoor/outdoor play zones at EuroKids Balwant Nagar, Gwalior.'
+      'See real classroom moments, Montessori activities, festive celebrations, and indoor/outdoor play zones at EuroKids Preschool Gwalior.'
   },
   '/feedbacks': {
-    title: 'Parent Reviews & Testimonials | EuroKids Balwant Nagar, Gwalior',
+    title: 'Parent Reviews & Testimonials | EuroKids Preschool Gwalior',
     description:
-      'Read verified parent feedback and reviews from families across Balwant Nagar, Thatipur, City Centre & Morar in Gwalior.'
+      'Read verified parent feedback and reviews from families across Balwant Nagar, Thatipur, Harishankar Puram, Lashkar & City Centre in Gwalior.'
   },
   '/contact': {
-    title: 'Contact & Visit Campus | EuroKids Balwant Nagar, Thatipur, Gwalior',
+    title: 'Contact & Visit Campus | EuroKids Preschool Gwalior',
     description:
-      'Visit EuroKids at E46-A, Balwant Nagar, Gandhi Rd, Thatipur, Gwalior 474011 or call +91-9183686765 to book a campus tour.'
+      'Visit EuroKids Preschool Gwalior at Balwant Nagar, Thatipur (+91-8056286765) or Harishankar Puram, Lashkar (+91-9617314961) to book a campus tour.'
   }
 };
 
@@ -96,6 +96,7 @@ export const RouteSEO: React.FC = () => {
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', meta.description);
     setMetaTag('meta[property="og:image"]', 'property', 'og:image', DEFAULT_OG_IMAGE);
 
+    setMetaTag('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
     setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', DEFAULT_OG_IMAGE);

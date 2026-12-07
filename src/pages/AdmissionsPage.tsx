@@ -74,6 +74,7 @@ export const AdmissionsPage: React.FC = () => {
           <div className="flex flex-wrap gap-3 pt-2">
             <button
               type="button"
+              aria-label="Fill online admission enquiry form"
               onClick={openEnquiryDrawer}
               className="px-6 py-3 rounded-xl bg-slate-900 text-white font-extrabold text-xs shadow-lg hover:scale-105 transition-transform duration-100 flex items-center gap-2 cursor-pointer"
             >
@@ -83,6 +84,7 @@ export const AdmissionsPage: React.FC = () => {
 
             <button
               type="button"
+              aria-label="Book a campus walkthrough visit"
               onClick={openBookVisit}
               className="px-6 py-3 rounded-xl bg-white text-slate-900 font-extrabold text-xs border border-amber-300 shadow-md hover:scale-105 transition-transform duration-100 flex items-center gap-2 cursor-pointer"
             >
@@ -144,6 +146,7 @@ export const AdmissionsPage: React.FC = () => {
               </div>
               <button
                 type="button"
+                aria-label={`Download ${item.title} PDF`}
                 onClick={() => handleDownloadItem(item.id, item.title)}
                 className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors duration-100 cursor-pointer"
               >
@@ -175,6 +178,8 @@ export const AdmissionsPage: React.FC = () => {
               >
                 <button
                   type="button"
+                  aria-expanded={isOpen}
+                  aria-label={`Toggle answer for: ${faq.question}`}
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 text-sm hover:bg-slate-50 transition-colors duration-100 cursor-pointer"
                 >

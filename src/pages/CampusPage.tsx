@@ -39,7 +39,7 @@ export const CampusPage: React.FC = () => {
                 <div className="relative h-48 bg-slate-100">
                   <img
                     src={facility.image}
-                    alt={facility.title}
+                    alt={`EuroKids Preschool Gwalior safe campus — ${facility.title}`}
                     loading={idx < 3 ? 'eager' : 'lazy'}
                     decoding="async"
                     className="w-full h-full object-cover"

@@ -128,6 +128,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
           <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <a
               href={`tel:${schoolInfo.phone}`}
+              aria-label={`Call EuroKids Preschool Gwalior at ${schoolInfo.phone}`}
               className="flex items-center gap-1.5 hover:text-amber-400 transition-colors duration-100 whitespace-nowrap shrink-0"
             >
               <Phone className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -136,6 +137,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
             <span className="hidden md:inline text-slate-700">|</span>
             <a
               href={`mailto:${schoolInfo.email}`}
+              aria-label={`Email EuroKids Preschool Gwalior at ${schoolInfo.email}`}
               className="hidden md:flex items-center gap-1.5 hover:text-amber-400 transition-colors duration-100 truncate"
             >
               <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -152,6 +154,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
             href={schoolInfo.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="View EuroKids Preschool Balwant Nagar Thatipur Gwalior on Google Maps"
             className="flex items-center gap-1 bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-medium border border-amber-500/30 transition-colors duration-100 whitespace-nowrap shrink-0"
           >
             <MapPin className="w-3 h-3 text-amber-400 shrink-0" />
@@ -166,16 +169,17 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
             to="/"
             onClick={() => handleNavClick('home')}
             className="flex items-center select-none group shrink-0"
-            title="EuroKids Pre-School Balwant Nagar, Gwalior"
+            title="EuroKids Preschool Gwalior"
+            aria-label="EuroKids Preschool Gwalior Home"
           >
             <img
               src="/images/eurokids-logo.png"
-              alt="EuroKids Pre-School Balwant Nagar, Gwalior"
+              alt="EuroKids Preschool Gwalior official logo"
               className="h-9 min-[380px]:h-10 sm:h-12 xl:h-14 w-auto object-contain transition-transform duration-150 group-hover:scale-105"
             />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 xl:gap-2">
             <div
               className="relative"
               onMouseEnter={() => {
@@ -188,6 +192,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/programs"
                 onFocus={() => prefetchRoute('programs')}
                 onClick={() => handleNavClick('programs')}
+                aria-label="Preschool Programs PlayGroup to EuroSenior"
                 className={`flex items-center gap-1 px-2.5 xl:px-4 py-2 xl:py-2.5 rounded-2xl text-xs xl:text-sm font-extrabold whitespace-nowrap transition-colors duration-100 ${
                   activeTab === 'programs' || location.pathname === '/programs'
                     ? 'bg-blue-100 text-blue-950 shadow-xs'
@@ -225,6 +230,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                           key={prog.id}
                           to="/programs"
                           onClick={() => handleNavClick('programs')}
+                          aria-label={`View ${prog.name} (${prog.age}) program`}
                           className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/90 transition-colors duration-100"
                         >
                           <div className={`p-2 rounded-xl ${prog.color} transition-transform duration-100 group-hover:scale-105`}>
@@ -263,6 +269,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/about"
                 onFocus={() => prefetchRoute('about')}
                 onClick={() => handleNavClick('about')}
+                aria-label="About EuroKids Preschool Gwalior and Heureka Curriculum"
                 className={`flex items-center gap-1 px-2.5 xl:px-4 py-2 xl:py-2.5 rounded-2xl text-xs xl:text-sm font-extrabold whitespace-nowrap transition-colors duration-100 ${
                   activeTab === 'about' || location.pathname === '/about'
                     ? 'bg-amber-100 text-amber-900 shadow-xs'
@@ -300,6 +307,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                           key={idx}
                           to="/about"
                           onClick={() => handleNavClick('about')}
+                          aria-label={`Learn about ${item.title}`}
                           className="group flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-50/90 transition-colors duration-100"
                         >
                           <div className={`p-2 rounded-lg ${item.color} transition-transform duration-100 group-hover:scale-105`}>
@@ -331,6 +339,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/campus"
                 onFocus={() => prefetchRoute('campus')}
                 onClick={() => handleNavClick('campus')}
+                aria-label="Campus and Child Safety Infrastructure"
                 className={`flex items-center gap-1 px-2.5 xl:px-4 py-2 xl:py-2.5 rounded-2xl text-xs xl:text-sm font-extrabold whitespace-nowrap transition-colors duration-100 ${
                   activeTab === 'campus' || location.pathname === '/campus'
                     ? 'bg-amber-100 text-amber-900 shadow-xs'
@@ -368,6 +377,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                           key={idx}
                           to="/campus"
                           onClick={() => handleNavClick('campus')}
+                          aria-label={`Explore ${item.title}`}
                           className="group flex items-start gap-2.5 p-2 rounded-xl hover:bg-amber-50/90 transition-colors duration-100"
                         >
                           <div className={`p-2 rounded-lg ${item.color} transition-transform duration-100 group-hover:scale-105`}>
@@ -392,6 +402,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               onMouseEnter={() => prefetchRoute('gallery')}
               onFocus={() => prefetchRoute('gallery')}
               onClick={() => handleNavClick('gallery')}
+              aria-label="EuroKids Preschool Gwalior Photo Gallery"
               className={`flex items-center gap-1.5 px-2.5 xl:px-4 py-2 xl:py-2.5 rounded-2xl text-xs xl:text-sm font-extrabold whitespace-nowrap transition-colors duration-100 ${
                 activeTab === 'gallery' || location.pathname === '/gallery'
                   ? 'bg-amber-100 text-amber-900 shadow-xs'
@@ -407,6 +418,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
             <button
               type="button"
               onClick={openBookVisit}
+              aria-label="Book a campus walkthrough visit"
               className="hidden sm:flex items-center gap-1.5 px-3 xl:px-4 py-2 xl:py-2.5 rounded-2xl text-xs font-extrabold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 transition-[background-color,transform] duration-100 hover:scale-105 active:scale-95 shadow-xs whitespace-nowrap cursor-pointer"
             >
               <Calendar className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-amber-600 shrink-0" />
@@ -416,6 +428,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
             <button
               type="button"
               onClick={openEnquiryDrawer}
+              aria-label="Open admission enquiry form"
               className="hidden min-[380px]:flex items-center gap-1.5 px-3 sm:px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-2xl text-[11px] sm:text-xs font-black text-white bg-gradient-to-r from-amber-500 via-amber-600 to-rose-500 hover:from-amber-600 hover:to-rose-600 shadow-md hover:shadow-lg transition-[transform,box-shadow] duration-100 hover:scale-105 active:scale-95 whitespace-nowrap cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />
@@ -437,12 +450,13 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-amber-100 shadow-xl max-h-[calc(100dvh-100px)] overflow-y-auto">
+        <nav aria-label="Mobile navigation" className="lg:hidden bg-white border-b border-amber-100 shadow-xl max-h-[calc(100dvh-100px)] overflow-y-auto">
           <div className="p-4 space-y-1.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
               <Link
                 to="/"
                 onClick={() => handleNavClick('home')}
+                aria-label="Home"
                 className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
               >
                 Home
@@ -451,6 +465,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/programs"
                 onTouchStart={() => prefetchRoute('programs')}
                 onClick={() => handleNavClick('programs')}
+                aria-label="Programs"
                 className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
               >
                 Programs
@@ -459,6 +474,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/about"
                 onTouchStart={() => prefetchRoute('about')}
                 onClick={() => handleNavClick('about')}
+                aria-label="About Us"
                 className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
               >
                 About Us
@@ -467,6 +483,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/admissions"
                 onTouchStart={() => prefetchRoute('admissions')}
                 onClick={() => handleNavClick('admissions')}
+                aria-label="Admissions and Downloads"
                 className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
               >
                 Admissions & Downloads
@@ -475,6 +492,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/campus"
                 onTouchStart={() => prefetchRoute('campus')}
                 onClick={() => handleNavClick('campus')}
+                aria-label="Campus and Safety"
                 className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
               >
                 Campus & Safety
@@ -483,6 +501,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/gallery"
                 onTouchStart={() => prefetchRoute('gallery')}
                 onClick={() => handleNavClick('gallery')}
+                aria-label="Photo Gallery"
                 className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
               >
                 Photo Gallery
@@ -491,6 +510,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/feedbacks"
                 onTouchStart={() => prefetchRoute('feedbacks')}
                 onClick={() => handleNavClick('feedbacks')}
+                aria-label="Parent Reviews"
                 className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
               >
                 Parent Reviews
@@ -499,6 +519,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                 to="/contact"
                 onTouchStart={() => prefetchRoute('contact')}
                 onClick={() => handleNavClick('contact')}
+                aria-label="Contact Us"
                 className="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-amber-50"
               >
                 Contact Us
@@ -508,6 +529,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
             <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
               <button
                 type="button"
+                aria-label="Book a campus visit"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
                   openBookVisit();
@@ -520,6 +542,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
 
               <button
                 type="button"
+                aria-label="Open admission enquiry form"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
                   openEnquiryDrawer();
@@ -531,7 +554,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               </button>
             </div>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

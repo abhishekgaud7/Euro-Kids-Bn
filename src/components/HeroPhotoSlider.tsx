@@ -117,7 +117,7 @@ export const HeroPhotoSlider: React.FC = () => {
         <img
           key={currentSlide.id}
           src={currentSlide.image}
-          alt={currentSlide.caption}
+          alt={`EuroKids Preschool Gwalior — ${currentSlide.caption} (${currentSlide.tag})`}
           loading="eager"
           decoding="async"
           fetchPriority={currentIndex === 0 ? 'high' : 'auto'}
