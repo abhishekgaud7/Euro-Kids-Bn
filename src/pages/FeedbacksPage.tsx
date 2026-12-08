@@ -41,6 +41,7 @@ export const FeedbacksPage: React.FC = () => {
             Parent Community Wall
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            <span className="sr-only">EuroKids Preschool Gwalior Parent Reviews — </span>
             Loved & Trusted by Families Across Gwalior
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
@@ -121,6 +122,7 @@ export const FeedbacksPage: React.FC = () => {
               <img
                 src={selectedSlip.image}
                 alt={`EuroKids Preschool Gwalior parent feedback slip — ${selectedSlip.title}`}
+                loading="lazy"
                 decoding="async"
                 className="max-h-[65vh] w-auto object-contain rounded-xl shadow-inner"
               />

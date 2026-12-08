@@ -65,6 +65,7 @@ export const AdmissionsPage: React.FC = () => {
             Admissions 2026-27
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            <span className="sr-only">EuroKids Preschool Admissions Gwalior 2026-27 — </span>
             Simple, Transparent Admission Process
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">

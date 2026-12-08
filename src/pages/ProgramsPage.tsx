@@ -2,6 +2,7 @@ import React from 'react';
 import { CheckCircle2, Clock, ArrowRight } from 'lucide-react';
 import { PROGRAMS_DATA } from '../data/schoolData';
 import { useData } from '../contexts/DataContext';
+import { getImageDimensions } from '../utils/imageDimensions';
 
 export const ProgramsPage: React.FC = () => {
   const { openEnquiryDrawer, openBookVisit } = useData();
@@ -15,6 +16,7 @@ export const ProgramsPage: React.FC = () => {
             Curriculum & Programs
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            <span className="sr-only">EuroKids Preschool Gwalior — Play School, Nursery &amp; Kindergarten: </span>
             Comprehensive Preschool Programs (1.8 to 6 Years)
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
@@ -27,6 +29,7 @@ export const ProgramsPage: React.FC = () => {
       <section className="space-y-12">
         {PROGRAMS_DATA.map((prog, idx) => {
           const isEven = idx % 2 === 0;
+          const imgDims = getImageDimensions(prog.image);
 
           return (
             <div
@@ -111,6 +114,8 @@ export const ProgramsPage: React.FC = () => {
                   <img
                     src={prog.image}
                     alt={`EuroKids Preschool Gwalior ${prog.name} (${prog.ageGroup}) classroom learning activity`}
+                    width={imgDims?.width}
+                    height={imgDims?.height}
                     loading={idx === 0 ? 'eager' : 'lazy'}
                     decoding="async"
                     className="w-full h-full object-cover"

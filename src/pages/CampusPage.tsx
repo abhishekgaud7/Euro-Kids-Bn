@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, CheckCircle2, Camera, HeartPulse } from 'lucide-react';
 import { FACILITIES } from '../data/schoolData';
+import { getImageDimensions } from '../utils/imageDimensions';
 
 export const CampusPage: React.FC = () => {
   return (
@@ -12,6 +13,7 @@ export const CampusPage: React.FC = () => {
             Campus Infrastructure
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            <span className="sr-only">EuroKids Preschool Gwalior Safe Campus &amp; Play Area — </span>
             Designed for Child Safety & Experiential Learning
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
@@ -30,7 +32,9 @@ export const CampusPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {FACILITIES.map((facility, idx) => (
+          {FACILITIES.map((facility, idx) => {
+            const imgDims = getImageDimensions(facility.image);
+            return (
             <div
               key={facility.id}
               className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-lg flex flex-col justify-between hover:-translate-y-1 hover:shadow-xl transition-[transform,box-shadow] duration-150"
@@ -40,6 +44,8 @@ export const CampusPage: React.FC = () => {
                   <img
                     src={facility.image}
                     alt={`EuroKids Preschool Gwalior safe campus — ${facility.title}`}
+                    width={imgDims?.width}
+                    height={imgDims?.height}
                     loading={idx < 3 ? 'eager' : 'lazy'}
                     decoding="async"
                     className="w-full h-full object-cover"
@@ -65,7 +71,8 @@ export const CampusPage: React.FC = () => {
                 </div>
               </div>
             </div>
-          ))}
+          );
+          })}
         </div>
       </section>
 

@@ -25,6 +25,8 @@ export const Footer: React.FC = () => {
               <img
                 src="/images/eurokids-logo.jpg"
                 alt="EuroKids Preschool Gwalior official logo"
+                width={740}
+                height={558}
                 loading="lazy"
                 decoding="async"
                 className="h-12 sm:h-14 w-auto object-contain"

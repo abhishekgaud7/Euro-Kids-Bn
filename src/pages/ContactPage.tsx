@@ -52,6 +52,7 @@ export const ContactPage: React.FC = () => {
             Reach Out To Us
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            <span className="sr-only">Contact EuroKids Preschool Gwalior (Balwant Nagar, Thatipur) — </span>
             We'd Love to Welcome You to Campus
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">

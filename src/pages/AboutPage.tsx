@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { DAY_ROUTINE, FACULTY_MEMBERS, HEUREKA_CURRICULUM } from '../data/schoolData';
 import { useData } from '../contexts/DataContext';
+import { getImageDimensions } from '../utils/imageDimensions';
 
 export const AboutPage: React.FC = () => {
   const { schoolInfo } = useData();
@@ -59,6 +60,7 @@ export const AboutPage: React.FC = () => {
             About EuroKids Balwant Nagar
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            <span className="sr-only">EuroKids Preschool Gwalior (Balwant Nagar) — </span>
             Nurturing Curiosity, Confidence & Emotional Security
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
@@ -202,6 +204,7 @@ export const AboutPage: React.FC = () => {
               <img
                 src="/images/feedbacks/curriculum-heureka.jpeg"
                 alt="EuroKids Preschool Gwalior Heureka 8th Edition Visible Thinking Curriculum chart"
+                loading="lazy"
                 decoding="async"
                 className="max-h-[72vh] w-auto object-contain rounded-xl shadow-inner"
               />
@@ -258,6 +261,8 @@ export const AboutPage: React.FC = () => {
               <img
                 src={FACULTY_MEMBERS[0].image}
                 alt={`${FACULTY_MEMBERS[0].name} — ${FACULTY_MEMBERS[0].role} at EuroKids Preschool Gwalior`}
+                width={getImageDimensions(FACULTY_MEMBERS[0].image)?.width}
+                height={getImageDimensions(FACULTY_MEMBERS[0].image)?.height}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-64 sm:h-80 object-cover"

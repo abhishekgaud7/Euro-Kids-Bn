@@ -175,6 +175,10 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
             <img
               src="/images/eurokids-logo.png"
               alt="EuroKids Preschool Gwalior official logo"
+              width={740}
+              height={558}
+              loading="eager"
+              decoding="async"
               className="h-9 min-[380px]:h-10 sm:h-12 xl:h-14 w-auto object-contain transition-transform duration-150 group-hover:scale-105"
             />
           </Link>

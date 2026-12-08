@@ -34,6 +34,15 @@ export const routeLoaders = {
 };
 
 export type RouteKey = keyof typeof routeLoaders;
+export type InitialPageComponents = Partial<Record<RouteKey, ComponentType<Record<string, never>>>>;
+
+export const getRouteKeyFromPath = (pathname: string): RouteKey | null => {
+  const clean = pathname.replace(/^\/+|\/+$/g, '');
+  if (clean in routeLoaders) {
+    return clean as RouteKey;
+  }
+  return null;
+};
 
 const prefetched = new Set<RouteKey>();
 

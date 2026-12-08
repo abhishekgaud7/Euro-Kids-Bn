@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { useData } from '../contexts/DataContext';
 import { GalleryImage } from '../types';
+import { getImageDimensions } from '../utils/imageDimensions';
 
 export const GalleryPage: React.FC = () => {
   const { galleryItems } = useData();
@@ -23,6 +24,7 @@ export const GalleryPage: React.FC = () => {
             Life at EuroKids
           </span>
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            <span className="sr-only">EuroKids Preschool Gwalior Photo Gallery — </span>
             Moments of Joy, Discovery & Creativity
           </h1>
           <p className="text-base text-slate-800 font-medium leading-relaxed">
@@ -52,7 +54,9 @@ export const GalleryPage: React.FC = () => {
 
       {/* FAST CSS GRID LAYOUT */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredItems.map((item) => (
+        {filteredItems.map((item) => {
+          const imgDims = getImageDimensions(item.image);
+          return (
           <div
             key={item.id}
             onClick={() => setLightboxImage(item)}
@@ -62,6 +66,8 @@ export const GalleryPage: React.FC = () => {
               <img
                 src={item.image}
                 alt={`EuroKids Preschool Gwalior ${item.category.toLowerCase()} — ${item.title}`}
+                width={imgDims?.width}
+                height={imgDims?.height}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
@@ -77,7 +83,8 @@ export const GalleryPage: React.FC = () => {
               <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">{item.caption}</p>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* INSTANT LIGHTBOX MODAL */}
@@ -103,6 +110,7 @@ export const GalleryPage: React.FC = () => {
               <img
                 src={lightboxImage.image}
                 alt={`EuroKids Preschool Gwalior — ${lightboxImage.title}`}
+                loading="lazy"
                 decoding="async"
                 className="w-full h-full object-contain"
               />

@@ -2,58 +2,120 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export const SITE_URL = 'https://eurokidsgwalior.in';
-const DEFAULT_OG_IMAGE = `${SITE_URL}/images/slider/slide1.jpg`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/slider/slide1.jpg`;
 
-interface PageMeta {
+export interface PageMeta {
   title: string;
   description: string;
-  keywords?: string;
+  keywords: string;
+  robots: string;
 }
 
-const ROUTE_META: Record<string, PageMeta> = {
+export const ROUTE_META: Record<string, PageMeta> = {
   '/': {
-    title: 'EuroKids Preschool Gwalior | PlayGroup, Nursery & Kindergarten',
+    title: 'EuroKids Preschool Gwalior | Best Preschool & Play School in Gwalior',
     description:
-      'Best preschool in Gwalior at Balwant Nagar (Thatipur) & Harishankar Puram. Safe 24/7 CCTV campus, Heureka curriculum & admissions open for PlayGroup to UKG.',
+      'EuroKids Preschool Gwalior (Balwant Nagar, Thatipur) — Best preschool, play school, nursery & kindergarten in Gwalior. 24/7 CCTV campus, Heureka curriculum & admissions open.',
     keywords:
-      'EuroKids Preschool Gwalior, Best Preschool in Gwalior, Playschool Balwant Nagar Thatipur, Preschool Harishankar Puram Lashkar, PlayGroup Gwalior, Nursery School Gwalior, EuroJunior LKG, EuroSenior UKG, Heureka Curriculum'
-  },
-  '/programs': {
-    title: 'Preschool Programs (2–6 Yrs) | PlayGroup, Nursery, LKG & UKG - EuroKids Gwalior',
-    description:
-      'Explore age-structured early learning programs at EuroKids Preschool Gwalior: PlayGroup (2–3 yrs), Nursery (3–4 yrs), EuroJunior/LKG (4–5 yrs), and EuroSenior/UKG (5–6 yrs) with Heureka curriculum.'
+      'EuroKids Gwalior, EuroKids Preschool Gwalior, Best Preschool in Gwalior, Play School in Gwalior, Nursery School in Gwalior, Kindergarten in Gwalior, Preschool Admissions Gwalior, Balwant Nagar, Thatipur, Heureka Curriculum',
+    robots: 'index, follow'
   },
   '/about': {
-    title: 'About Us & Heureka Curriculum | EuroKids Preschool Gwalior',
+    title: 'About EuroKids Gwalior & Heureka Curriculum | Best Preschool in Gwalior',
     description:
-      'Discover the 8th Edition Heureka Visible Thinking curriculum, daily routine, and Director Mrs. Sadhna Shrivastava (30+ yrs experience) at EuroKids Preschool Gwalior.'
+      'Learn about EuroKids Preschool Gwalior (Balwant Nagar, Thatipur), our 8th Edition Heureka Visible Thinking curriculum, daily routine, and Director Mrs. Sadhna Shrivastava (30+ yrs experience).',
+    keywords:
+      'About EuroKids Gwalior, Heureka Curriculum Gwalior, Best Preschool in Gwalior, EuroKids Balwant Nagar Thatipur, Early Childhood Education Gwalior',
+    robots: 'index, follow'
+  },
+  '/programs': {
+    title: 'Playgroup, Nursery & Kindergarten in Gwalior | EuroKids Preschool Gwalior',
+    description:
+      'Explore early learning programs at EuroKids Preschool Gwalior: Playgroup (1.8–3 yrs), Nursery School (3–4 yrs), EuroJunior/LKG (4–5 yrs), and EuroSenior/UKG (5–6 yrs) in Balwant Nagar, Thatipur.',
+    keywords:
+      'Play School in Gwalior, Nursery School in Gwalior, Kindergarten in Gwalior, Playgroup Balwant Nagar Gwalior, EuroJunior LKG Gwalior, EuroSenior UKG Gwalior',
+    robots: 'index, follow'
   },
   '/admissions': {
-    title: 'Admissions 2026-27 & Fee Enquiry | EuroKids Preschool Gwalior',
+    title: 'Preschool Admissions Gwalior 2026-27 & Fee Enquiry | EuroKids Gwalior',
     description:
-      'Apply for 2026-27 preschool admissions at EuroKids Preschool Gwalior (Balwant Nagar & Harishankar Puram). View 4 easy steps, FAQs, and download forms.'
+      'Apply for Preschool Admissions in Gwalior (2026-27) at EuroKids Balwant Nagar, Thatipur. View the 4-step admission process, FAQs, and download prospectus & admission forms.',
+    keywords:
+      'Preschool Admissions Gwalior, Nursery Admission Gwalior 2026-27, Play School Admission Thatipur Gwalior, EuroKids Gwalior Fee Enquiry',
+    robots: 'index, follow'
   },
   '/campus': {
-    title: 'Child-Safe Campus, CCTV & Play Area | EuroKids Preschool Gwalior',
+    title: 'Child-Safe Preschool Campus & CCTV Safety | EuroKids Preschool Gwalior',
     description:
-      'Tour our TÜV-certified, 24/7 CCTV-monitored preschool campus in Gwalior with police-verified staff, AC classrooms, power backup & soft-turf play garden.'
+      'Tour the child-safe campus of EuroKids Balwant Nagar, Gwalior: 24/7 CCTV monitoring, police-verified staff, AC classrooms, power backup, clean kitchen & outdoor play area.',
+    keywords:
+      'Safe Preschool in Gwalior, CCTV Play School Thatipur Gwalior, EuroKids Balwant Nagar Campus, Best Preschool Infrastructure Gwalior',
+    robots: 'index, follow'
   },
   '/gallery': {
-    title: 'Campus & Classroom Photo Gallery | EuroKids Preschool Gwalior',
+    title: 'Classroom & Activity Photo Gallery | EuroKids Preschool Gwalior',
     description:
-      'See real classroom moments, Montessori activities, festive celebrations, and indoor/outdoor play zones at EuroKids Preschool Gwalior.'
+      'Browse real classroom photos, Montessori learning kits, festival celebrations, and indoor/outdoor play moments at EuroKids Preschool Balwant Nagar, Gwalior.',
+    keywords:
+      'EuroKids Gwalior Photos, Play School Classroom Gallery Gwalior, Montessori Activities Balwant Nagar, Kindergarten Events Gwalior',
+    robots: 'index, follow'
   },
   '/feedbacks': {
-    title: 'Parent Reviews & Testimonials | EuroKids Preschool Gwalior',
+    title: 'Parent Reviews & Testimonials | Best Preschool in Gwalior - EuroKids',
     description:
-      'Read verified parent feedback and reviews from families across Balwant Nagar, Thatipur, Harishankar Puram, Lashkar & City Centre in Gwalior.'
+      'Read verified parent reviews and feedback slips from families in Balwant Nagar, Thatipur, and City Centre, Gwalior who trust EuroKids Preschool.',
+    keywords:
+      'EuroKids Gwalior Reviews, Best Preschool in Gwalior Reviews, Parent Testimonials EuroKids Balwant Nagar, Play School Feedback Thatipur',
+    robots: 'index, follow'
   },
   '/contact': {
-    title: 'Contact & Visit Campus | EuroKids Preschool Gwalior',
+    title: 'Contact EuroKids Preschool Gwalior | Balwant Nagar, Thatipur Campus',
     description:
-      'Visit EuroKids Preschool Gwalior at Balwant Nagar, Thatipur (+91-8056286765) or Harishankar Puram, Lashkar (+91-9617314961) to book a campus tour.'
+      'Visit EuroKids Preschool Gwalior at E46-A, Balwant Nagar, Gandhi Rd, Thatipur, Gwalior 474011 or call +91-9183686765 to book a campus tour.',
+    keywords:
+      'Contact EuroKids Gwalior, EuroKids Balwant Nagar Address, Play School in Thatipur Gwalior Phone, Kindergarten Near City Centre Gwalior',
+    robots: 'index, follow'
   }
 };
+
+const ADMIN_META: PageMeta = {
+  title: 'Admin Portal | EuroKids Preschool Gwalior',
+  description: 'Restricted administration portal for EuroKids Balwant Nagar, Gwalior.',
+  keywords: 'EuroKids Admin',
+  robots: 'noindex, nofollow'
+};
+
+export function normalizeRoutePath(pathname: string): string {
+  if (!pathname || pathname === '/') return '/';
+  const cleaned = pathname.replace(/\/+$/, '');
+  return cleaned || '/';
+}
+
+export function isAdminRoute(pathname: string): boolean {
+  const normalized = normalizeRoutePath(pathname);
+  return (
+    normalized === '/admin' ||
+    normalized.startsWith('/admin/') ||
+    normalized === '/eurokids-owner-gate' ||
+    normalized.startsWith('/eurokids-owner-gate/')
+  );
+}
+
+export function getRouteMeta(pathname: string): { meta: PageMeta; canonicalUrl: string; isAdmin: boolean } {
+  const normalizedPath = normalizeRoutePath(pathname);
+  const admin = isAdminRoute(normalizedPath);
+  if (admin) {
+    return {
+      meta: ADMIN_META,
+      canonicalUrl: `${SITE_URL}${normalizedPath}`,
+      isAdmin: true
+    };
+  }
+  const meta = ROUTE_META[normalizedPath] ?? ROUTE_META['/'];
+  const canonicalPath = ROUTE_META[normalizedPath] ? normalizedPath : '/';
+  const canonicalUrl = canonicalPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${canonicalPath}`;
+  return { meta, canonicalUrl, isAdmin: false };
+}
 
 function setMetaTag(selector: string, attrName: string, attrValue: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector);
@@ -79,17 +141,14 @@ export const RouteSEO: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
-    const meta = ROUTE_META[normalizedPath] ?? ROUTE_META['/'];
-    const canonicalUrl = normalizedPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${normalizedPath}`;
+    const { meta, canonicalUrl } = getRouteMeta(pathname);
 
     document.title = meta.title;
     setCanonical(canonicalUrl);
+    setMetaTag('meta[name="robots"]', 'name', 'robots', meta.robots);
     setMetaTag('meta[name="title"]', 'name', 'title', meta.title);
     setMetaTag('meta[name="description"]', 'name', 'description', meta.description);
-    if (meta.keywords) {
-      setMetaTag('meta[name="keywords"]', 'name', 'keywords', meta.keywords);
-    }
+    setMetaTag('meta[name="keywords"]', 'name', 'keywords', meta.keywords);
 
     setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', meta.title);

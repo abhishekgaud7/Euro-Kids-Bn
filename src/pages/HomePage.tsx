@@ -8,6 +8,7 @@ import { AgeFinderQuiz } from '../components/AgeFinderQuiz';
 import { useData } from '../contexts/DataContext';
 import { PROGRAMS_DATA, HEUREKA_CURRICULUM } from '../data/schoolData';
 import { prefetchRoute } from '../utils/routePrefetch';
+import { getImageDimensions } from '../utils/imageDimensions';
 
 interface HomePageProps {
   onNavigateTab: (tabId: string) => void;
@@ -28,6 +29,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
             </div>
 
             <h1 className="text-2xl min-[400px]:text-3xl sm:text-4xl lg:text-[2.6rem] xl:text-5xl font-black text-white tracking-tight leading-[1.15]">
+              <span className="sr-only">EuroKids Preschool Gwalior — Best Preschool &amp; Play School in Gwalior: </span>
               A Happy Place Where <span className="text-amber-300 underline decoration-sky-400">Children Feel at Home</span> While They Learn.
             </h1>
 
@@ -121,7 +123,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {PROGRAMS_DATA.map((prog) => (
+          {PROGRAMS_DATA.map((prog) => {
+            const imgDims = getImageDimensions(prog.image);
+            return (
             <div
               key={prog.id}
               className="bg-white rounded-3xl p-6 border border-slate-200 shadow-lg flex flex-col justify-between group hover:-translate-y-1 hover:border-[#0B43A1] hover:shadow-xl transition-[transform,border-color,box-shadow] duration-150"
@@ -131,6 +135,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
                   <img
                     src={prog.image}
                     alt={`EuroKids Preschool Gwalior ${prog.name} (${prog.ageGroup}) safe classroom activity`}
+                    width={imgDims?.width}
+                    height={imgDims?.height}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
@@ -175,7 +181,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
                 </Link>
               </div>
             </div>
-          ))}
+          );
+          })}
         </div>
       </section>
 
@@ -313,6 +320,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigateTab }) => {
               <img
                 src={selectedSlip.image}
                 alt={`EuroKids Preschool Gwalior verified parent feedback slip — ${selectedSlip.title}`}
+                loading="lazy"
                 decoding="async"
                 className="max-h-[65vh] w-auto object-contain rounded-xl shadow-inner"
               />

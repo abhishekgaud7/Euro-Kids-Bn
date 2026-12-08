@@ -1,8 +1,17 @@
 # EuroKids Balwant Nagar, Gwalior - Search Engine Robots File
 User-agent: *
 Allow: /
-Disallow: /eurokids-owner-gate
+Allow: /about
+Allow: /programs
+Allow: /admissions
+Allow: /campus
+Allow: /gallery
+Allow: /feedbacks
+Allow: /contact
 Disallow: /admin
+Disallow: /admin/
+Disallow: /eurokids-owner-gate
+Disallow: /eurokids-owner-gate/
 
 # Sitemap location
 Sitemap: https://eurokidsgwalior.in/sitemap.xml

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Camera } from 'lucide-react';
+import { getImageDimensions } from '../utils/imageDimensions';
 
 export interface PhotoSlide {
   id: string;
@@ -105,6 +106,7 @@ export const HeroPhotoSlider: React.FC = () => {
   };
 
   const currentSlide = PHOTO_SLIDES[currentIndex];
+  const slideDims = getImageDimensions(currentSlide.image);
 
   return (
     <div
@@ -118,9 +120,11 @@ export const HeroPhotoSlider: React.FC = () => {
           key={currentSlide.id}
           src={currentSlide.image}
           alt={`EuroKids Preschool Gwalior — ${currentSlide.caption} (${currentSlide.tag})`}
-          loading="eager"
+          width={slideDims?.width}
+          height={slideDims?.height}
+          loading={currentIndex === 0 ? 'eager' : 'lazy'}
           decoding="async"
-          fetchPriority={currentIndex === 0 ? 'high' : 'auto'}
+          fetchPriority={currentIndex === 0 ? 'high' : 'low'}
           className="w-full h-full object-cover object-center transition-opacity duration-150"
         />
 
